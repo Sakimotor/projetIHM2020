@@ -45,4 +45,12 @@ public void  setZ(double z) {
 	this.z = z;
 }
 
+
+
+void move(double dx, double dy, double dz){
+  this.x+=dx;
+  this.y+=dy;
+  this.z+=dz;
+}
+
 }

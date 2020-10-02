@@ -15,8 +15,8 @@ public class DessinWire extends JComponent {
 	private double offsetY;
 
 	public DessinWire(JFrame frame){
-		this.camPosition = new Position(0, 0,0);
-		this.rotationZ = 0;
+		this.camPosition = new Position(0, -2,0);
+		this.rotationZ = Math.PI/8;
 		this.fov = Math.PI/2;
 		this.d = frame.getBounds();
 		this.offsetX = 0.064;
@@ -78,20 +78,11 @@ public class DessinWire extends JComponent {
 		double rx=rPos.getX();
 	    double ry=rPos.getY();
 		double rz=rPos.getZ();
-
 		//rotation z-axis
 		rPos.setX((rx*Math.cos(-this.rotationZ)-ry*Math.sin(-this.rotationZ)));
 		rPos.setY((rx*Math.sin(-this.rotationZ)+ry*Math.cos(-this.rotationZ)));
 
 		return rPos; 
-	}
-
-	public void move(double dx, double dy, double dz){
-		this.camPosition.setX(this.camPosition.getX() + dx);
-		this.camPosition.setY(this.camPosition.getY() + dy);
-		this.camPosition.setZ(this.camPosition.getZ() + dz);
-		repaint();
-
 	}
 
 
@@ -101,6 +92,11 @@ public class DessinWire extends JComponent {
 
 	}
 
+
+public Position getCamPosition() {
+
+	return this.camPosition;
+}
 public double getCamX() {
 	return this.camPosition.getX();
 }
@@ -116,29 +112,45 @@ public void setCamY(double y) {
 }	
 
 
+public void moveUp(double s) {
+
+	 this.camPosition.move(s*Math.cos(this.rotationZ), s*Math.sin(this.rotationZ), 0);
+}
+
+
+public void moveDown(double s) {
+
+	 this.camPosition.move(-s*Math.cos(this.rotationZ), -s*Math.sin(this.rotationZ), 0);
+}
+
+public void moveLeft(double s) {
+
+	this.camPosition.move(-s*Math.sin(this.rotationZ), s*Math.cos(this.rotationZ), 0);
+}
+
+public void moveRight(double s) {
+
+	 this.camPosition.move(s*Math.sin(this.rotationZ), -s*Math.cos(this.rotationZ), 0);
+}
+
+
 	public void setDirection(double d){
-		this.rotationZ += d * Math.PI/180;
+		this.rotationZ += d * fov/this.screenWidth*4;
 		// if (d > 0) this.camPosition.setX(this.camPosition.getX() + d*0.05);
 		// else this.camPosition.setX(this.camPosition.getX() - d*0.05);
-		if (this.rotationZ >= 360 * Math.PI/180) this.rotationZ = 0;
-		if (this.rotationZ < 0) this.rotationZ = 359 * Math.PI/180 ;
-		System.out.println(this.rotationZ * 180/Math.PI);
+		while(this.rotationZ>=2*Math.PI) this.rotationZ-=2*Math.PI;
+  while(this.rotationZ<2*Math.PI) this.rotationZ+=2*Math.PI;
+		System.out.println(this.rotationZ * 180/Math.PI - 360);
 		repaint(); 
 	}
 
 	public void left(double r) {
 		setDirection(-r);
-		setCamX(-this.offsetX);
-		setCamY(-this.offsetY);
 		repaint();
 	}
 
 	public void right(double r) {
-		this.offsetX = 0.09*Math.cos(this.rotationZ);
-		this.offsetY = -0.06*Math.cos(this.rotationZ);
 		setDirection(r);
-		setCamX(this.offsetX);
-		setCamY(this.offsetY);
 		repaint();
 
 	}
