@@ -74,11 +74,22 @@ public class MainTest{
         System.out.print("Création du dongeon.\n");
 
 
+        //Une usinePassagePiece pour produire des trucs.
+		TrucFactory usineTruc = new TrucFactoryNP();
+        Truc t0 = usineTruc.newTruc(TypeTruc.ALCOOL,"une bouteille de rhum hors d'âge");
+        Truc t1 = usineTruc.newTruc(TypeTruc.ALCOOL,"une bouteille de rhum hors d'âge");
+        Truc t8 = usineTruc.newTruc(TypeTruc.GOODIES,"des cates yu-gi-oh");
+        
+        if(p0.addTruc(t0)&&p0.addTruc(t1)&&p0.addTruc(t8)) System.out.println("objets ajouté au pieces");
+
+
         //Creation de jouer: 
         Joueur j = new JoueurNP();
 		j.setPiece(p0);                                     //on met le jouer en piece p0
         System.out.print("Création du joueur.\n");
 
+
+        //Tests!
         System.out.println("==========================");
 		//description pièce du joueur et son sac à dos.
 		System.out.print(j.getPiece().getDescription());
