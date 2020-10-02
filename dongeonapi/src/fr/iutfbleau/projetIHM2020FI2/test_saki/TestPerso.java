@@ -54,6 +54,23 @@ public class TestPerso{
 		j.setPiece(p0);
 		System.out.print("Création du joueur.\n");
 
+
+		//Une usineTruc pour produire des trucs.
+		TrucFactory usineTruc = new TrucFactoryNP();
+		Truc t0 = usineTruc.newTruc(TypeTruc.ALCOOL,"une bouteille de rhum hors d'âge");
+		Truc t1 = usineTruc.newTruc(TypeTruc.CLE,"une clé en bronze");
+		Truc t2 = usineTruc.newTruc(TypeTruc.EAU,"une cruche d'eau");
+		Truc t3 = usineTruc.newTruc(TypeTruc.EAU,"une gourde d'eau");
+		Truc t4 = usineTruc.newTruc(TypeTruc.GOODIES,"une bourse en cuir avec 10 euros");	
+		Truc t5 = usineTruc.newTruc(TypeTruc.GOODIES,"une bourse en cuir avec 150 euros");
+		Truc t6 = usineTruc.newTruc(TypeTruc.ALCOOL,"du bon vieux saké");
+		Truc t7 = usineTruc.newTruc(TypeTruc.CLE,"Dad's Key");
+		Truc t8 = usineTruc.newTruc(TypeTruc.EAU,"de la Cristalline");
+		System.out.print("Création des objets.\n");
+
+		if (p0.addTruc(t0)&&p0.addTruc(t1)&&p1.addTruc(t2)&&p1.addTruc(t3)&&p11.addTruc(t4)&&p2.addTruc(t5)&&p2.addTruc(t6)&&p3.addTruc(t7)&&p3.addTruc(t8))
+			System.out.print("Ajout des objets dans les pièces du dongeon.\n");
+
 		System.out.println("==========================");
 		//description pièce du joueur et son sac à dos.
 		System.out.print(j.getPiece().getDescription());
@@ -87,6 +104,15 @@ public class TestPerso{
 		}
 		//de p1 à p2
 		p = j.getPiece().getPassage(Direction.NORD);
+		if (p.agir(null)) {//"le joueur" agit sur le passage à l'est, en cas de changement la méthode retourne vrai.
+			System.out.print("Le joueur ouvre la porte à l'nord.\n");	
+			j.setPiece(p.getAutrePiece(j.getPiece())); 
+			System.out.print(j.getPiece().getDescription());
+		System.out.print(j.getDescription());
+		System.out.println("==========================");
+		}
+		//de p2 à p3
+		p = j.getPiece().getPassage(Direction.EST);
 		if (p.agir(null)) {//"le joueur" agit sur le passage à l'est, en cas de changement la méthode retourne vrai.
 			System.out.print("Le joueur ouvre la porte à l'nord.\n");	
 			j.setPiece(p.getAutrePiece(j.getPiece())); 
