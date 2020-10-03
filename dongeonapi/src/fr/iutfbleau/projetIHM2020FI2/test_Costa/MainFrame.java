@@ -59,6 +59,10 @@ public class MainFrame extends JFrame{
 
         DessinWire dessin = new DessinWire(panel1);
         panel1.add(dessin);
-
+        Keyboard clavier = new Keyboard(dessin, dessin.getDirection());
+        // souris = new Mouse(dessin, dessin.getDirection());
+        panel1.addKeyListener(clavier);
+        // panel1.addMouseMotionListener(souris);
+        panel1.setVisible(true);
     }
 }
