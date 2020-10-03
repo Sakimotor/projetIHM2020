@@ -11,12 +11,22 @@ this.end = e;
 
 }
 
-Position getStart() {
+public Position getStart() {
 	return this.start;
 }
 
-Position getEnd() {
+public Position getEnd() {
 	return this.end;
+}
+
+public void setStart(Position s) {
+	this.start = s;
+
+}
+
+public void setEnd(Position e) {
+	this.end = e;
+
 }
 
 }

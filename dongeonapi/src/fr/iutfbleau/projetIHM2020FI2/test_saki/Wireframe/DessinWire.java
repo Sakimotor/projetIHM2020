@@ -1,26 +1,28 @@
-import javax.swing.*;
-import java.awt.*;
-import java.lang.Math.*;
-import javax.swing.Timer;
+import java.awt.Graphics;
+import java.awt.Rectangle;
+import java.awt.Color;
+
+import javax.swing.JComponent;
+import javax.swing.JFrame;
 
 public class DessinWire extends JComponent {
 
+	/**
+	 *
+	 */
+	private static final long serialVersionUID = 1L;
 	private double fov;
 	private double screenWidth;
 	private	double screenHeight;
 	private Rectangle d;
 	private Position camPosition;
 	private double rotationZ;
-	private double offsetX;
-	private double offsetY;
 
 	public DessinWire(JFrame frame){
-		this.camPosition = new Position(0, -2,0);
-		this.rotationZ = Math.PI/8;
+		this.camPosition = new Position(6, 0,0);
+		this.rotationZ = Math.PI/2;
 		this.fov = Math.PI/2;
 		this.d = frame.getBounds();
-		this.offsetX = 0.064;
-		this.offsetY = -0.07;
 		
 		if (this.d.getWidth() >= this.d.getHeight()) {
 			this.screenWidth =  this.d.getWidth();
@@ -47,8 +49,8 @@ public class DessinWire extends JComponent {
 		secondPinceau.drawLine((int)this.screenWidth/2-5, (int)this.screenHeight/2,(int)this.screenWidth/2+5, (int)this.screenHeight/2);
 		secondPinceau.drawLine((int)this.screenWidth/2, (int)this.screenHeight/2-5,(int)this.screenWidth/2, (int)this.screenHeight/2+5);
 
-		Cube cube = new Cube(new Position(6, 0, 0), 2);
-		Wire[] wires = cube.getWires();
+		Parallelepiped salle = new Parallelepiped(new Position(6, 0, 0), 10, 0.5);
+		Wire[] wires = salle.getWires();
 		for( int i = 0; i < wires.length; i++){
 			//projection of start and endpoints to camera
 			Position camPosStart = toCamCoords(wires[i].getStart());
@@ -56,12 +58,26 @@ public class DessinWire extends JComponent {
 			Position drawStart = pointOnCanvas(camPosStart);
 			Position drawEnd = pointOnCanvas(camPosEnd);
 			//drawing lines on screen
+			switch(i%12){
+				case 0: secondPinceau.setColor(Color.red);break;
+				case 1: secondPinceau.setColor(Color.blue);break;
+				case 2: secondPinceau.setColor(Color.green);break;
+				case 3: secondPinceau.setColor(Color.cyan);break;
+				case 4: secondPinceau.setColor(Color.darkGray);break;
+				case 5: secondPinceau.setColor(Color.magenta);break;
+				case 6: secondPinceau.setColor(Color.orange);break;
+				case 7: secondPinceau.setColor(Color.pink);break;
+				case 8: secondPinceau.setColor(Color.white);break;
+				case 9: secondPinceau.setColor(Color.yellow);break;
+				case 10: secondPinceau.setColor(Color.black);break;
+				case 11: secondPinceau.setColor(Color.black);break;
+
+			}
 			secondPinceau.drawLine((int)drawStart.getX(), (int)drawStart.getY(),(int) drawEnd.getX(),(int) drawEnd.getY());
 
 		}
 
-
-	}
+			}
 
 
 	public Position pointOnCanvas(Position pos){
@@ -77,7 +93,6 @@ public class DessinWire extends JComponent {
 		//calculating rotation
 		double rx=rPos.getX();
 	    double ry=rPos.getY();
-		double rz=rPos.getZ();
 		//rotation z-axis
 		rPos.setX((rx*Math.cos(-this.rotationZ)-ry*Math.sin(-this.rotationZ)));
 		rPos.setY((rx*Math.sin(-this.rotationZ)+ry*Math.cos(-this.rotationZ)));
@@ -92,6 +107,32 @@ public class DessinWire extends JComponent {
 
 	}
 
+public void symmetry(Wire[] w ) {
+	Position start;
+	Position end;
+	double xs;
+	double ys;
+	 double zs;
+	 double xe;
+	 double ye;
+	 double ze;
+	for (int i = 0; i < w.length; i++) {
+		start = w[i].getStart();
+		end = w[i].getEnd();
+		xs = start.getY();
+		ys = start.getX();
+		zs = start.getZ();
+		xe = end.getY();
+		ye = end.getX();
+		ze = end.getZ();
+		start = new Position(xs, ys, zs);
+		end = new Position(xe, ye, ze);
+		w[i].setStart(start);
+		w[i].setEnd(end);
+
+	}
+
+}
 
 public Position getCamPosition() {
 
@@ -115,44 +156,69 @@ public void setCamY(double y) {
 public void moveUp(double s) {
 
 	 this.camPosition.move(s*Math.cos(this.rotationZ), s*Math.sin(this.rotationZ), 0);
+	 repaint();
 }
 
 
 public void moveDown(double s) {
 
 	 this.camPosition.move(-s*Math.cos(this.rotationZ), -s*Math.sin(this.rotationZ), 0);
+	 repaint();
 }
 
 public void moveLeft(double s) {
 
 	this.camPosition.move(-s*Math.sin(this.rotationZ), s*Math.cos(this.rotationZ), 0);
+	repaint();
 }
 
 public void moveRight(double s) {
 
 	 this.camPosition.move(s*Math.sin(this.rotationZ), -s*Math.cos(this.rotationZ), 0);
+	 repaint();
 }
 
 
-	public void setDirection(double d){
-		this.rotationZ += d * fov/this.screenWidth*4;
-		// if (d > 0) this.camPosition.setX(this.camPosition.getX() + d*0.05);
-		// else this.camPosition.setX(this.camPosition.getX() - d*0.05);
+	public void setDirection(double d, int gauche, double r){
+		double rotation_speed = r*0.1;
+		int isgauche = gauche;
+		this.rotationZ = d;
+
+
 		while(this.rotationZ>=2*Math.PI) this.rotationZ-=2*Math.PI;
   while(this.rotationZ<2*Math.PI) this.rotationZ+=2*Math.PI;
-		System.out.println(this.rotationZ * 180/Math.PI - 360);
-		repaint(); 
+
+  System.out.println(this.rotationZ*180/Math.PI-375);
+
+			while(this.rotationZ%1.5708 > 0.02 && this.rotationZ%1.5708 < 1.5708 - 0.02 ) {
+				if (isgauche == 1) {
+				this.rotationZ += rotation_speed*2*getFOV()/getScreenWidth()*4;
+				}
+				else {
+				this.rotationZ -= rotation_speed*2*getFOV()/getScreenWidth()*4;
+				}
+				try {
+					Thread.sleep(25);
+				}
+				catch (Exception e) {
+				}
+				paintImmediately(0, 0, getWidth(), getHeight());
+			}
+
+		
 	}
 
-	public void left(double r) {
-		setDirection(-r);
-		repaint();
+
+	public double getFOV() {
+		return this.fov;
+	}
+	
+	public double getScreenWidth() {
+		return this.screenWidth*(this.screenWidth/600);
 	}
 
-	public void right(double r) {
-		setDirection(r);
-		repaint();
-
+	public double getScreenHeight() {
+		return this.screenHeight*(this.screenHeight/480);
 	}
 
 
