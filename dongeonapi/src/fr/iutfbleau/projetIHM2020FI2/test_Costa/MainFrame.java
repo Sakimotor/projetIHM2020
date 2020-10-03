@@ -43,13 +43,13 @@ public class MainFrame extends JFrame{
 
         //Here goes the interesting code
         this.getContentPane().add(panel1,  
-        new GridBagConstraints(0, 0, 2, 2, 6.0, 2.0, GridBagConstraints.WEST, GridBagConstraints.BOTH, new Insets(2, 2, 2, 2), 0, 0));
+        new GridBagConstraints(0, 0, 2, 2, 5.0, 2.0, GridBagConstraints.WEST, GridBagConstraints.BOTH, new Insets(2, 2, 2, 2), 0, 0));
         
         this.getContentPane().add(panel2,  
         new GridBagConstraints(2, 0, 1, 2, 2.0, 2.0, GridBagConstraints.WEST, GridBagConstraints.BOTH, new Insets(2, 2, 2, 2), 0, 0));
         
         this.getContentPane().add(panel3,  
-        new GridBagConstraints(0, 2, 2, 1, 6.0, 1.0, GridBagConstraints.WEST, GridBagConstraints.BOTH,new Insets(2, 2, 2, 2), 0, 0));
+        new GridBagConstraints(0, 2, 2, 1, 5.0, 1.0, GridBagConstraints.WEST, GridBagConstraints.BOTH,new Insets(2, 2, 2, 2), 0, 0));
         
         //next row
         this.getContentPane().add(panel4,  
