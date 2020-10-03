@@ -1,26 +1,27 @@
-import javax.swing.*;
-import java.awt.*;
-import java.lang.Math.*;
-import javax.swing.Timer;
+import java.awt.Graphics;
+import java.awt.Rectangle;
+
+import javax.swing.JComponent;
+import javax.swing.JFrame;
 
 public class DessinWire extends JComponent {
 
+	/**
+	 *
+	 */
+	private static final long serialVersionUID = 1L;
 	private double fov;
 	private double screenWidth;
 	private	double screenHeight;
 	private Rectangle d;
 	private Position camPosition;
 	private double rotationZ;
-	private double offsetX;
-	private double offsetY;
 
 	public DessinWire(JFrame frame){
 		this.camPosition = new Position(0, -2,0);
 		this.rotationZ = Math.PI/8;
 		this.fov = Math.PI/2;
 		this.d = frame.getBounds();
-		this.offsetX = 0.064;
-		this.offsetY = -0.07;
 		
 		if (this.d.getWidth() >= this.d.getHeight()) {
 			this.screenWidth =  this.d.getWidth();
@@ -77,7 +78,6 @@ public class DessinWire extends JComponent {
 		//calculating rotation
 		double rx=rPos.getX();
 	    double ry=rPos.getY();
-		double rz=rPos.getZ();
 		//rotation z-axis
 		rPos.setX((rx*Math.cos(-this.rotationZ)-ry*Math.sin(-this.rotationZ)));
 		rPos.setY((rx*Math.sin(-this.rotationZ)+ry*Math.cos(-this.rotationZ)));
@@ -91,6 +91,7 @@ public class DessinWire extends JComponent {
  	return this.rotationZ;
 
 	}
+
 
 
 public Position getCamPosition() {
@@ -115,44 +116,48 @@ public void setCamY(double y) {
 public void moveUp(double s) {
 
 	 this.camPosition.move(s*Math.cos(this.rotationZ), s*Math.sin(this.rotationZ), 0);
+	 repaint();
 }
 
 
 public void moveDown(double s) {
 
 	 this.camPosition.move(-s*Math.cos(this.rotationZ), -s*Math.sin(this.rotationZ), 0);
+	 repaint();
 }
 
 public void moveLeft(double s) {
 
 	this.camPosition.move(-s*Math.sin(this.rotationZ), s*Math.cos(this.rotationZ), 0);
+	repaint();
 }
 
 public void moveRight(double s) {
 
 	 this.camPosition.move(s*Math.sin(this.rotationZ), -s*Math.cos(this.rotationZ), 0);
+	 repaint();
 }
 
 
 	public void setDirection(double d){
-		this.rotationZ += d * fov/this.screenWidth*4;
-		// if (d > 0) this.camPosition.setX(this.camPosition.getX() + d*0.05);
-		// else this.camPosition.setX(this.camPosition.getX() - d*0.05);
+		this.rotationZ = d;
 		while(this.rotationZ>=2*Math.PI) this.rotationZ-=2*Math.PI;
   while(this.rotationZ<2*Math.PI) this.rotationZ+=2*Math.PI;
 		System.out.println(this.rotationZ * 180/Math.PI - 360);
 		repaint(); 
 	}
 
-	public void left(double r) {
-		setDirection(-r);
-		repaint();
+
+	public double getFOV() {
+		return this.fov;
+	}
+	
+	public double getScreenWidth() {
+		return this.screenWidth;
 	}
 
-	public void right(double r) {
-		setDirection(r);
-		repaint();
-
+	public double getScreenHeight() {
+		return this.screenHeight;
 	}
 
 
