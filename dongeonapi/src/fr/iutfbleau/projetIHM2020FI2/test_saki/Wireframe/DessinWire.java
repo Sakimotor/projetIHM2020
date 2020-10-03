@@ -1,5 +1,6 @@
 import java.awt.Graphics;
 import java.awt.Rectangle;
+import java.awt.Color;
 
 import javax.swing.JComponent;
 import javax.swing.JFrame;
@@ -48,7 +49,7 @@ public class DessinWire extends JComponent {
 		secondPinceau.drawLine((int)this.screenWidth/2-5, (int)this.screenHeight/2,(int)this.screenWidth/2+5, (int)this.screenHeight/2);
 		secondPinceau.drawLine((int)this.screenWidth/2, (int)this.screenHeight/2-5,(int)this.screenWidth/2, (int)this.screenHeight/2+5);
 
-		Cube cube = new Cube(new Position(6, 0, 0), 2);
+		Cube cube = new Cube(new Position(6, 0, 0), 10);
 		Wire[] wires = cube.getWires();
 		for( int i = 0; i < wires.length; i++){
 			//projection of start and endpoints to camera
@@ -57,6 +58,21 @@ public class DessinWire extends JComponent {
 			Position drawStart = pointOnCanvas(camPosStart);
 			Position drawEnd = pointOnCanvas(camPosEnd);
 			//drawing lines on screen
+			switch(i%12){
+				case 0: secondPinceau.setColor(Color.red);break;
+				case 1: secondPinceau.setColor(Color.blue);break;
+				case 2: secondPinceau.setColor(Color.green);break;
+				case 3: secondPinceau.setColor(Color.cyan);break;
+				case 4: secondPinceau.setColor(Color.darkGray);break;
+				case 5: secondPinceau.setColor(Color.magenta);break;
+				case 6: secondPinceau.setColor(Color.orange);break;
+				case 7: secondPinceau.setColor(Color.pink);break;
+				case 8: secondPinceau.setColor(Color.white);break;
+				case 9: secondPinceau.setColor(Color.yellow);break;
+				case 10: secondPinceau.setColor(Color.black);break;
+				case 11: secondPinceau.setColor(Color.black);break;
+
+			}
 			secondPinceau.drawLine((int)drawStart.getX(), (int)drawStart.getY(),(int) drawEnd.getX(),(int) drawEnd.getY());
 
 		}
@@ -153,11 +169,11 @@ public void moveRight(double s) {
 	}
 	
 	public double getScreenWidth() {
-		return this.screenWidth;
+		return this.screenWidth*(this.screenWidth/600);
 	}
 
 	public double getScreenHeight() {
-		return this.screenHeight;
+		return this.screenHeight*(this.screenHeight/480);
 	}
 
 

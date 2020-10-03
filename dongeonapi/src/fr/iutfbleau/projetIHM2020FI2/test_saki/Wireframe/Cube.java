@@ -4,7 +4,7 @@ public class Cube{
 
 	public Cube(Position pos, double size){
 	this.wires = new Wire[12];
-	 this.wires[0] = new Wire(pos.relative(size/2, size/2, size/2), pos.relative(-size/2, size/2, size/2));
+	this.wires[0] = new Wire(pos.relative(size/2, size/2, size/2), pos.relative(-size/2, size/2, size/2));
  this.wires[1] = new Wire(pos.relative(size/2, -size/2, size/2), pos.relative(-size/2, -size/2, size/2));
  this.wires[2] = new Wire(pos.relative(size/2, size/2, size/2), pos.relative(size/2, -size/2, size/2));
  this.wires[3] = new Wire(pos.relative(-size/2, size/2, size/2), pos.relative(-size/2, -size/2, size/2));
