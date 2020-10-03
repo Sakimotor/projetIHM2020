@@ -56,5 +56,9 @@ public class MainFrame extends JFrame{
         new GridBagConstraints(2, 2, 1, 1, 2.0, 1.0, GridBagConstraints.WEST, GridBagConstraints.BOTH, new Insets(2, 2, 2, 2), 0, 0));
 
         //new GridBagConstraints(columnNumber, rowNumber, columnSpan, rowSpan, columnWeigth, rowWeigth, alignment, fillType, insets, padX, pady);
+
+        DessinWire dessin = new DessinWire(panel1);
+        panel1.add(dessin);
+
     }
 }
