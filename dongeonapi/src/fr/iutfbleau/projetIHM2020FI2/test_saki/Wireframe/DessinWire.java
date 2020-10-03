@@ -19,8 +19,8 @@ public class DessinWire extends JComponent {
 	private double rotationZ;
 
 	public DessinWire(JFrame frame){
-		this.camPosition = new Position(0, -2,0);
-		this.rotationZ = Math.PI/8;
+		this.camPosition = new Position(6, 0,0);
+		this.rotationZ = Math.PI/2;
 		this.fov = Math.PI/2;
 		this.d = frame.getBounds();
 		
@@ -49,8 +49,8 @@ public class DessinWire extends JComponent {
 		secondPinceau.drawLine((int)this.screenWidth/2-5, (int)this.screenHeight/2,(int)this.screenWidth/2+5, (int)this.screenHeight/2);
 		secondPinceau.drawLine((int)this.screenWidth/2, (int)this.screenHeight/2-5,(int)this.screenWidth/2, (int)this.screenHeight/2+5);
 
-		Cube cube = new Cube(new Position(6, 0, 0), 10);
-		Wire[] wires = cube.getWires();
+		Parallelepiped salle = new Parallelepiped(new Position(6, 0, 0), 10, 0.5);
+		Wire[] wires = salle.getWires();
 		for( int i = 0; i < wires.length; i++){
 			//projection of start and endpoints to camera
 			Position camPosStart = toCamCoords(wires[i].getStart());
@@ -77,8 +77,7 @@ public class DessinWire extends JComponent {
 
 		}
 
-
-	}
+			}
 
 
 	public Position pointOnCanvas(Position pos){
@@ -108,7 +107,32 @@ public class DessinWire extends JComponent {
 
 	}
 
+public void symmetry(Wire[] w ) {
+	Position start;
+	Position end;
+	double xs;
+	double ys;
+	 double zs;
+	 double xe;
+	 double ye;
+	 double ze;
+	for (int i = 0; i < w.length; i++) {
+		start = w[i].getStart();
+		end = w[i].getEnd();
+		xs = start.getY();
+		ys = start.getX();
+		zs = start.getZ();
+		xe = end.getY();
+		ye = end.getX();
+		ze = end.getZ();
+		start = new Position(xs, ys, zs);
+		end = new Position(xe, ye, ze);
+		w[i].setStart(start);
+		w[i].setEnd(end);
 
+	}
+
+}
 
 public Position getCamPosition() {
 
@@ -155,12 +179,33 @@ public void moveRight(double s) {
 }
 
 
-	public void setDirection(double d){
+	public void setDirection(double d, int gauche, double r){
+		double rotation_speed = r*0.1;
+		int isgauche = gauche;
 		this.rotationZ = d;
+
+
 		while(this.rotationZ>=2*Math.PI) this.rotationZ-=2*Math.PI;
   while(this.rotationZ<2*Math.PI) this.rotationZ+=2*Math.PI;
-		System.out.println(this.rotationZ * 180/Math.PI - 360);
-		repaint(); 
+
+  System.out.println(this.rotationZ*180/Math.PI-375);
+
+			while(this.rotationZ%1.5708 > 0.02 && this.rotationZ%1.5708 < 1.5708 - 0.02 ) {
+				if (isgauche == 1) {
+				this.rotationZ += rotation_speed*2*getFOV()/getScreenWidth()*4;
+				}
+				else {
+				this.rotationZ -= rotation_speed*2*getFOV()/getScreenWidth()*4;
+				}
+				try {
+					Thread.sleep(25);
+				}
+				catch (Exception e) {
+				}
+				paintImmediately(0, 0, getWidth(), getHeight());
+			}
+
+		
 	}
 
 

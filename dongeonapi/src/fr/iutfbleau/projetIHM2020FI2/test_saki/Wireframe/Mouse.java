@@ -20,7 +20,7 @@ public class Mouse implements MouseMotionListener {
 		this.rotationZ = this.wire.getDirection();
 		if (e.getX() != this.mouseX) {
 			this.rotationZ += (this.mouseX - e.getX())*2*this.wire.getFOV()/this.wire.getScreenWidth()*4;
-			this.wire.setDirection(this.rotationZ);
+			//this.wire.setDirection(this.rotationZ);
 			this.mouseX = e.getX();
  	
 		}
