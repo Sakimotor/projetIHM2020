@@ -1,4 +1,7 @@
 package fr.iutfbleau.projetIHM2020FI2.test_Costa;
+
+import javax.swing.JFrame;
+
 import fr.iutfbleau.projetIHM2020FI2.API.*;
 import fr.iutfbleau.projetIHM2020FI2.MNP.*;
 
@@ -85,14 +88,36 @@ public class MainTest{
 
         //Creation de jouer: 
         Joueur j = new JoueurNP();
-		j.setPiece(p0);                                     //on met le jouer en piece p0
+		j.setPiece(p0);     //on met le jouer en piece p0
         System.out.print("Création du joueur.\n");
 
 
-        //Tests!
+        // Créer l'inventaire du jour pour tester
+        Truc t3 = usineTruc.newTruc(TypeTruc.EAU,"une gourde d'eau");
+		Truc t4 = usineTruc.newTruc(TypeTruc.GOODIES,"une bourse en cuir avec 10 euros");	
+        Truc t5 = usineTruc.newTruc(TypeTruc.GOODIES,"une bourse en cuir avec 10 euros");
+        
+        if(j.addTruc(t3)&&j.addTruc(t4)&&j.addTruc(t5)) System.out.println("objets ajouté au pieces");
+
+
+        // Tests!
         System.out.println("==========================");
-		//description pièce du joueur et son sac à dos.
-		System.out.print(j.getPiece().getDescription());
-		System.out.println("\n==========================");
+		// description pièce du joueur et l'inventaire de la piece. Avec un test sur l'inventaire du joueur.
+        System.out.print(j.getPiece().getDescription());
+        System.out.print(j.getDescription());
+        System.out.println("\n==========================");
+        
+        // déplacement
+        // Passage p = j.getPiece().getPassage(Direction.OUEST);//c'est le passage p0p1
+
+        // System.out.println("==========================");
+		// System.out.print("Le joueur va à l'ouest.\n");
+		// j.setPiece(p.getAutrePiece(j.getPiece()));       // le joueur est dans la pièce p1
+		// System.out.print(j.getPiece().getDescription());
+		// System.out.print(j.getDescription());
+        // System.out.println("==========================");
+        
+        JFrame fenetre = new MainFrame();
+        fenetre.setVisible(true);
     }
 }
