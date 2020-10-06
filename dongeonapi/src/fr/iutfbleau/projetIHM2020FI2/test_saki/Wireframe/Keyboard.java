@@ -8,7 +8,7 @@ public class Keyboard implements KeyListener {
 	public Keyboard(DessinWire w, double d) {
 		this.wire = w;
 		this.speed = 0.5;
-		this.rotation_speed = 90;
+		this.rotation_speed = 1;
 		this.rotationZ = d;
 	}
 

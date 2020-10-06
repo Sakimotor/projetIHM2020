@@ -51,11 +51,18 @@ public class DessinWire extends JComponent {
 
 		Parallelepiped salle = new Parallelepiped(new Position(6, 0, 0), 10, 0.5);
 		Wire[] wires = salle.getWires();
+		rotateHalf(wires);
+
 		for( int i = 0; i < wires.length; i++){
 			//projection of start and endpoints to camera
 			Position camPosStart = toCamCoords(wires[i].getStart());
 			Position camPosEnd = toCamCoords(wires[i].getEnd());
 			Position drawStart = pointOnCanvas(camPosStart);
+			if (i == 0) {
+				System.out.println("start: " + "X: " + camPosStart.getX() + " " +  "Y: " +camPosStart.getY() + " " + "Z:" + camPosStart.getZ());
+			System.out.println("end: " + "X: " + camPosEnd.getX() + " " +  "Y: " +camPosEnd.getY() + " " + "Z:" + camPosEnd.getZ());
+			}
+
 			Position drawEnd = pointOnCanvas(camPosEnd);
 			//drawing lines on screen
 			switch(i%12){
@@ -107,7 +114,7 @@ public class DessinWire extends JComponent {
 
 	}
 
-public void symmetry(Wire[] w ) {
+public void rotateRight(Wire[] w ) {
 	Position start;
 	Position end;
 	double xs;
@@ -131,6 +138,35 @@ public void symmetry(Wire[] w ) {
 		w[i].setEnd(end);
 
 	}
+
+}
+
+public void rotateHalf(Wire[] w ){
+
+		Position start;
+	Position end;
+	double xs;
+	double ys;
+	 double zs;
+	 double xe;
+	 double ye;
+	 double ze;
+	for (int i = 0; i < w.length; i++) {
+		start = w[i].getStart();
+		end = w[i].getEnd();
+		xs = -start.getX();
+		ys = -start.getY();
+		zs = -start.getZ();
+		xe = -end.getX();
+		ye = -end.getY();
+		ze = -end.getZ();
+		start = new Position(xs, ys, zs);
+		end = new Position(xe, ye, ze);
+		w[i].setStart(start);
+		w[i].setEnd(end);
+
+	}
+
 
 }
 
@@ -188,9 +224,9 @@ public void moveRight(double s) {
 		while(this.rotationZ>=2*Math.PI) this.rotationZ-=2*Math.PI;
   while(this.rotationZ<2*Math.PI) this.rotationZ+=2*Math.PI;
 
-  System.out.println(this.rotationZ*180/Math.PI-375);
+  System.out.println(this.rotationZ*180/Math.PI-360);
 
-			while(this.rotationZ%1.5708 > 0.02 && this.rotationZ%1.5708 < 1.5708 - 0.02 ) {
+			/*while(this.rotationZ%1.5708 > 0.02 && this.rotationZ%1.5708 < 1.5708 - 0.02 ) {
 				if (isgauche == 1) {
 				this.rotationZ += rotation_speed*2*getFOV()/getScreenWidth()*4;
 				}
@@ -202,8 +238,9 @@ public void moveRight(double s) {
 				}
 				catch (Exception e) {
 				}
-				paintImmediately(0, 0, getWidth(), getHeight());
-			}
+				
+			}*/
+			repaint();
 
 		
 	}
