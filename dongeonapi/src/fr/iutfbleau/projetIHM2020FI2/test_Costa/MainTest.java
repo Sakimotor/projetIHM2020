@@ -119,17 +119,19 @@ public class MainTest{
         // System.out.println("==========================");
         
         MainFrame fenetre = new MainFrame();
+        MainController controller = new MainController();
         JPanel test = fenetre.getPanelTopLeft();
         JLabel testLabel = new JLabel("test");
         testLabel.setHorizontalAlignment(SwingConstants.CENTER);
 
         test.add(testLabel, BorderLayout.CENTER);
 
-
+        fenetre.pack();
         CardLayout cartes = new CardLayout();
         JPanel test2 = new JPanel(cartes);
-        Dimension d = test2.getSize();
-        test2.add(new JLabel(new ImageIcon("fr/iutfbleau/projetIHM2020FI2/test_Costa/donjon_1_salle_devant.png").getScaledInstance(d.getWidth(), d.getHeight(),  java.awt.Image.SCALE_SMOOTH)));
+        Dimension d = fenetre.getSize();
+        ImageIcon image = controller.addImage("fr/iutfbleau/projetIHM2020FI2/test_Costa/donjon_1_salle_devant.png", d.getWidth(), d.getHeight());
+        test2.add(new JLabel(image));
         cartes.first(test2);
 
         fenetre.replacePanel(test2,1);
