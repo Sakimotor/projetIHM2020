@@ -125,6 +125,11 @@ public class MainTest{
 
         test.add(testLabel, BorderLayout.CENTER);
 
+        JPanel test2 = new JPanel(new CardLayout());
+        test2.add(new JLabel(new ImageIcon("/donjon_1_salle_devant.png")));
+
+        fenetre.replacePanel(test,1);
+
         fenetre.setVisible(true);
     }
 }
