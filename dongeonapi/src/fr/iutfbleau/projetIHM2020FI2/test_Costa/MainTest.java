@@ -125,10 +125,14 @@ public class MainTest{
 
         test.add(testLabel, BorderLayout.CENTER);
 
-        JPanel test2 = new JPanel(new CardLayout());
-        test2.add(new JLabel(new ImageIcon("/donjon_1_salle_devant.png")));
 
-        fenetre.replacePanel(test,1);
+        CardLayout cartes = new CardLayout();
+        JPanel test2 = new JPanel(cartes);
+        Dimension d = test2.getSize();
+        test2.add(new JLabel(new ImageIcon("fr/iutfbleau/projetIHM2020FI2/test_Costa/donjon_1_salle_devant.png").getScaledInstance(d.getWidth(), d.getHeight(),  java.awt.Image.SCALE_SMOOTH)));
+        cartes.first(test2);
+
+        fenetre.replacePanel(test2,1);
 
         fenetre.setVisible(true);
     }

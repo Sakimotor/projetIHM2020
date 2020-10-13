@@ -74,6 +74,7 @@ public class MainFrame extends JFrame{
 	    		this.panel1=panel;
 	    		this.getContentPane().add(this.panel1,  
         		new GridBagConstraints(0, 0, 2, 2, 5.0, 2.0, GridBagConstraints.WEST, GridBagConstraints.BOTH, new Insets(2, 2, 2, 2), 0, 0));
+                this.panel1.setBorder(BorderFactory.createEtchedBorder());
         		validate();
 	    		break;
 
@@ -82,6 +83,7 @@ public class MainFrame extends JFrame{
 	    		this.panel2=panel; 
 	    		this.getContentPane().add(this.panel2,  
         		new GridBagConstraints(0, 0, 2, 2, 5.0, 2.0, GridBagConstraints.WEST, GridBagConstraints.BOTH, new Insets(2, 2, 2, 2), 0, 0));
+                this.panel2.setBorder(BorderFactory.createEtchedBorder());
         		validate();
 	    		break;
 
@@ -90,6 +92,7 @@ public class MainFrame extends JFrame{
 	    		this.panel3=panel; 
 	    		this.getContentPane().add(this.panel3,  
         		new GridBagConstraints(0, 0, 2, 2, 5.0, 2.0, GridBagConstraints.WEST, GridBagConstraints.BOTH, new Insets(2, 2, 2, 2), 0, 0));
+                this.panel3.setBorder(BorderFactory.createEtchedBorder());
         		validate();
 	    		break;
 
@@ -98,8 +101,15 @@ public class MainFrame extends JFrame{
 	    		this.panel4=panel; 
 	    		this.getContentPane().add(this.panel4,  
         		new GridBagConstraints(0, 0, 2, 2, 5.0, 2.0, GridBagConstraints.WEST, GridBagConstraints.BOTH, new Insets(2, 2, 2, 2), 0, 0));
+                this.panel4.setBorder(BorderFactory.createEtchedBorder());
         		validate();
 	    		break;
     	}
+
+
+
+        
+
+        
     }
 }
