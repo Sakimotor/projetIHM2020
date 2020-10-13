@@ -1,6 +1,7 @@
 package fr.iutfbleau.projetIHM2020FI2.test_Costa;
 
-import javax.swing.JFrame;
+import javax.swing.*;
+import java.awt.*;
 
 import fr.iutfbleau.projetIHM2020FI2.API.*;
 import fr.iutfbleau.projetIHM2020FI2.MNP.*;
@@ -117,7 +118,13 @@ public class MainTest{
 		// System.out.print(j.getDescription());
         // System.out.println("==========================");
         
-        JFrame fenetre = new MainFrame();
+        MainFrame fenetre = new MainFrame();
+        JPanel test = fenetre.getPanelTopLeft();
+        JLabel testLabel = new JLabel("test");
+        testLabel.setHorizontalAlignment(SwingConstants.CENTER);
+
+        test.add(testLabel, BorderLayout.CENTER);
+
         fenetre.setVisible(true);
     }
 }
