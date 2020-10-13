@@ -57,12 +57,5 @@ public class MainFrame extends JFrame{
 
         //new GridBagConstraints(columnNumber, rowNumber, columnSpan, rowSpan, columnWeigth, rowWeigth, alignment, fillType, insets, padX, pady);
 
-        DessinWire dessin = new DessinWire(panel1);
-        panel1.add(dessin);
-        Keyboard clavier = new Keyboard(dessin, dessin.getDirection());
-        // souris = new Mouse(dessin, dessin.getDirection());
-        panel1.addKeyListener(clavier);
-        // panel1.addMouseMotionListener(souris);
-        panel1.setVisible(true);
     }
 }
