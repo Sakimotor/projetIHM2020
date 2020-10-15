@@ -70,7 +70,7 @@ public class MainFrame extends JFrame{
     	switch(i) {
 
     		case 1 : 
-	    		this.remove(this.panel1); 
+	    		this.remove(this.panel1);
 	    		this.panel1=panel;
 	    		this.getContentPane().add(this.panel1,  
         		new GridBagConstraints(0, 0, 2, 2, 5.0, 2.0, GridBagConstraints.WEST, GridBagConstraints.BOTH, new Insets(2, 2, 2, 2), 0, 0));
