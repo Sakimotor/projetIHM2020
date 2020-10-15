@@ -106,12 +106,6 @@ public class MainFrame extends JFrame{
                 this.panel4.setBorder(BorderFactory.createEtchedBorder());
         		validate();
 	    		break;
-    	}
-
-
-
-        
-
-        
+    	} 
     }
 }
