@@ -2,6 +2,7 @@ package fr.iutfbleau.projetIHM2020FI2.test_Costa;
 
 import javax.swing.*;
 import java.awt.*;
+import java.io.File;
 
 import fr.iutfbleau.projetIHM2020FI2.API.*;
 import fr.iutfbleau.projetIHM2020FI2.MNP.*;
@@ -125,17 +126,42 @@ public class MainTest{
         testLabel.setHorizontalAlignment(SwingConstants.CENTER);
 
         test.add(testLabel, BorderLayout.CENTER);
+        fenetre.setVisible(true);
 
-        fenetre.pack();
         CardLayout cartes = new CardLayout();
         JPanel test2 = new JPanel(cartes);
-        Dimension d = fenetre.getSize();
-        ImageIcon image = controller.addImage("fr/iutfbleau/projetIHM2020FI2/test_Costa/donjon_1_salle_devant.png", d.getWidth(), d.getHeight());
+        fenetre.replacePanel(test2,1);
+        Dimension d = test2.getSize();
+        System.out.println(d.getWidth());
+        System.out.println(d.getHeight());
+        String directory = "fr/iutfbleau/projetIHM2020FI2/test_Costa/";
+        File dir = new File(directory);
+        String[] img = dir.list();
+        String[] images = new String[img.length];
+        int k = 0;
+        for (int l = 0; l < img.length; l++) {
+
+            if (img[l].endsWith(".png")) {
+                System.out.println(img[l]);
+                images[k] = img[l];
+                k = k + 1;
+            }  
+
+        }
+
+        for (int i = 0; i < images.length; i++) {
+            if (images[i] != null) {
+            System.out.println(directory + images[i]);
+        ImageIcon image = controller.addImage(directory + images[i], d.getWidth(), d.getHeight());
+        d = test2.getSize();
+        System.out.println(d.getWidth());
+        System.out.println(d.getHeight());
         test2.add(new JLabel(image));
+    }
+    }
         cartes.first(test2);
 
-        fenetre.replacePanel(test2,1);
 
-        fenetre.setVisible(true);
+
     }
 }
