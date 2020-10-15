@@ -47,6 +47,8 @@ public class MainFrame extends JFrame{
 
         //new GridBagConstraints(columnNumber, rowNumber, columnSpan, rowSpan, columnWeigth, rowWeigth, alignment, fillType, insets, padX, pady);
 
+        JButton up = new BasicArrowButton(BasicArrowButton.EAST);
+
     }
 
     JPanel getPanelTopLeft()
@@ -104,12 +106,6 @@ public class MainFrame extends JFrame{
                 this.panel4.setBorder(BorderFactory.createEtchedBorder());
         		validate();
 	    		break;
-    	}
-
-
-
-        
-
-        
+    	} 
     }
 }
