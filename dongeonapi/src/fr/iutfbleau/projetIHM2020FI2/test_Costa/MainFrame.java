@@ -65,45 +65,4 @@ public class MainFrame extends JFrame{
     {
     	return this.panel4;
     }
-    void replacePanel(JPanel panel,int i)
-    {
-    	switch(i) {
-
-    		case 1 : 
-	    		this.remove(this.panel1);
-	    		this.panel1=panel;
-	    		this.getContentPane().add(this.panel1,  
-        		new GridBagConstraints(0, 0, 2, 2, 5.0, 2.0, GridBagConstraints.WEST, GridBagConstraints.BOTH, new Insets(2, 2, 2, 2), 0, 0));
-                this.panel1.setBorder(BorderFactory.createEtchedBorder());
-        		validate();
-	    		break;
-
-    		case 2 : 
-    			this.remove(this.panel2); 
-	    		this.panel2=panel; 
-	    		this.getContentPane().add(this.panel2,  
-        		new GridBagConstraints(0, 0, 2, 2, 5.0, 2.0, GridBagConstraints.WEST, GridBagConstraints.BOTH, new Insets(2, 2, 2, 2), 0, 0));
-                this.panel2.setBorder(BorderFactory.createEtchedBorder());
-        		validate();
-	    		break;
-
-    		case 3 : 
-    			this.remove(this.panel3); 
-	    		this.panel3=panel; 
-	    		this.getContentPane().add(this.panel3,  
-        		new GridBagConstraints(0, 0, 2, 2, 5.0, 2.0, GridBagConstraints.WEST, GridBagConstraints.BOTH, new Insets(2, 2, 2, 2), 0, 0));
-                this.panel3.setBorder(BorderFactory.createEtchedBorder());
-        		validate();
-	    		break;
-
-    		case 4 : 
-    			this.remove(this.panel4); 
-	    		this.panel4=panel; 
-	    		this.getContentPane().add(this.panel4,  
-        		new GridBagConstraints(0, 0, 2, 2, 5.0, 2.0, GridBagConstraints.WEST, GridBagConstraints.BOTH, new Insets(2, 2, 2, 2), 0, 0));
-                this.panel4.setBorder(BorderFactory.createEtchedBorder());
-        		validate();
-	    		break;
-    	} 
-    }
 }
