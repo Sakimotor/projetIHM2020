@@ -121,20 +121,22 @@ public class MainTest{
         
         MainFrame fenetre = new MainFrame();
         MainController controller = new MainController();
-        JPanel test = fenetre.getPanelTopLeft();
+       /* JPanel test = fenetre.getPanelTopLeft();
         JLabel testLabel = new JLabel("test");
         testLabel.setHorizontalAlignment(SwingConstants.CENTER);
 
-        test.add(testLabel, BorderLayout.CENTER);
+        test.add(testLabel, BorderLayout.CENTER);*/
         fenetre.setVisible(true);
 
         CardLayout cartes = new CardLayout();
-        JPanel test2 = new JPanel(cartes);
-        fenetre.replacePanel(test2,1);
+        JPanel test2 = fenetre.getPanelTopLeft();
+        test2.setLayout(cartes);
         Dimension d = test2.getSize();
+                test2.setPreferredSize(new Dimension(400, 200));
         System.out.println(d.getWidth());
         System.out.println(d.getHeight());
-        String directory = "fr/iutfbleau/projetIHM2020FI2/test_Costa/";
+        System.out.println("Working Directory = " + System.getProperty("user.dir"));
+        String directory = "src/fr/iutfbleau/projetIHM2020FI2/test_Costa/";
         File dir = new File(directory);
         String[] img = dir.list();
         String[] images = new String[img.length];
@@ -148,15 +150,16 @@ public class MainTest{
             }  
 
         }
-
-        for (int i = 0; i < images.length; i++) {
+        for (int i = 0; i < 2; i++) {
             if (images[i] != null) {
-            System.out.println(directory + images[i]);
-        ImageIcon image = controller.addImage(directory + images[i], d.getWidth(), d.getHeight());
-        d = test2.getSize();
+             d = test2.getSize();
         System.out.println(d.getWidth());
-        System.out.println(d.getHeight());
-        test2.add(new JLabel(image));
+        System.out.println(d.getHeight());   
+            System.out.println(directory + images[i]);
+        //ImageIcon image = controller.addImage(directory + images[i], d.getWidth(), d.getHeight());
+            ImageIcon image = controller.addImage(directory + images[i], d.getWidth(), d.getHeight());
+        test2.add(new JLabel(image), BorderLayout.CENTER);
+        test2.setBackground(Color.red);
     }
     }
         cartes.first(test2);
