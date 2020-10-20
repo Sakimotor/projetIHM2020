@@ -130,7 +130,6 @@ public class MainTest{
 
         CardLayout cartes = new CardLayout();
         JPanel test2 = new JPanel(cartes);
-        fenetre.replacePanel(test2,1);
         Dimension d = test2.getSize();
         System.out.println(d.getWidth());
         System.out.println(d.getHeight());
