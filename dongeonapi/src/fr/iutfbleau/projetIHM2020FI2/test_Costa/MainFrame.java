@@ -7,10 +7,10 @@ import javax.swing.*;
 import java.awt.*;
 
 public class MainFrame extends JFrame{
-	JPanel panel1 = new JPanel(new BorderLayout());
-	JPanel panel2 = new JPanel(new BorderLayout());
-	JPanel panel3 = new JPanel(new BorderLayout());
-    JPanel panel4 = new JPanel(new BorderLayout());
+	JPanel panel1 = new JPanel();
+	JPanel panel2 = new JPanel();
+	JPanel panel3 = new JPanel();
+    JPanel panel4 = new JPanel();
 
     public MainFrame()
     {
@@ -24,6 +24,7 @@ public class MainFrame extends JFrame{
        
         //Setup some test panel with labels
         this.panel1.setBorder(BorderFactory.createEtchedBorder());
+        System.out.println(this.panel1.getSize());
 
         this.panel2.setBorder(BorderFactory.createEtchedBorder());
 

@@ -133,7 +133,7 @@ public class MainTest{
         Dimension d = test2.getSize();
         System.out.println(d.getWidth());
         System.out.println(d.getHeight());
-        String directory = "fr/iutfbleau/projetIHM2020FI2/test_Costa/";
+        String directory = "src/fr/iutfbleau/projetIHM2020FI2/test_Costa/";
         File dir = new File(directory);
         String[] img = dir.list();
         String[] images = new String[img.length];
