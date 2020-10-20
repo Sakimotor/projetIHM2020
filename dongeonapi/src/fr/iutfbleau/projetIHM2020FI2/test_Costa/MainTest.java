@@ -131,7 +131,6 @@ public class MainTest{
         CardLayout cartes = new CardLayout();
         JPanel test2 = fenetre.getPanelTopLeft();
         test2.setLayout(cartes);
-        JPanel test2 = new JPanel(cartes);
         Dimension d = test2.getSize();
                 test2.setPreferredSize(new Dimension(400, 200));
         System.out.println(d.getWidth());
