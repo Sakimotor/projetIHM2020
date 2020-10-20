@@ -129,12 +129,9 @@ public class MainTest{
         fenetre.setVisible(true);
 
         CardLayout cartes = new CardLayout();
-<<<<<<< HEAD
         JPanel test2 = fenetre.getPanelTopLeft();
         test2.setLayout(cartes);
-=======
         JPanel test2 = new JPanel(cartes);
->>>>>>> 2a1f1bd956ed0be7a733f4d01e907f862560e9fe
         Dimension d = test2.getSize();
                 test2.setPreferredSize(new Dimension(400, 200));
         System.out.println(d.getWidth());
