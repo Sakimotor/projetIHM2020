@@ -16,6 +16,7 @@ public class MainFrame extends JFrame{
 	JPanel panel3 = new JPanel(new BorderLayout());
     JPanel panel4 = new JPanel(new GridLayout(3,3));
 
+
     public MainFrame()
     {
         Dimension d = new Dimension(1600, 900);
@@ -28,6 +29,7 @@ public class MainFrame extends JFrame{
        
         //Creation des Border pour pouvoir voir la taille exact des panneaux
         this.panel1.setBorder(BorderFactory.createEtchedBorder());
+        System.out.println(this.panel1.getSize());
 
         this.panel2.setBorder(BorderFactory.createEtchedBorder());
 
