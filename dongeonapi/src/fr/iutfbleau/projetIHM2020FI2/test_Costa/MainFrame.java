@@ -7,10 +7,14 @@ import javax.swing.*;
 import java.awt.*;
 
 public class MainFrame extends JFrame{
-	JPanel panel1 = new JPanel(new BorderLayout());
+	/**
+     *
+     */
+    private static final long serialVersionUID = 1L;
+    JPanel panel1 = new JPanel(new BorderLayout());
 	JPanel panel2 = new JPanel(new BorderLayout());
 	JPanel panel3 = new JPanel(new BorderLayout());
-    JPanel panel4 = new JPanel(new BorderLayout());
+    JPanel panel4 = new JPanel(new GridLayout(3,3));
 
     public MainFrame()
     {
@@ -22,7 +26,7 @@ public class MainFrame extends JFrame{
 		this.setLocation(100, 100);
         this.setLayout(new GridBagLayout());
        
-        //Setup some test panel with labels
+        //Creation des Border pour pouvoir voir la taille exact des panneaux
         this.panel1.setBorder(BorderFactory.createEtchedBorder());
 
         this.panel2.setBorder(BorderFactory.createEtchedBorder());
@@ -31,22 +35,58 @@ public class MainFrame extends JFrame{
 
         this.panel4.setBorder(BorderFactory.createEtchedBorder());
 
-        //Here goes the interesting code
+        //Ici c'est ou on fait en sorte que les panneux ont leurs positions correct
         this.getContentPane().add(this.panel1,  
         new GridBagConstraints(0, 0, 2, 2, 5.0, 2.0, GridBagConstraints.WEST, GridBagConstraints.BOTH, new Insets(2, 2, 2, 2), 0, 0));
         
         this.getContentPane().add(this.panel2,  
         new GridBagConstraints(2, 0, 1, 2, 2.0, 2.0, GridBagConstraints.WEST, GridBagConstraints.BOTH, new Insets(2, 2, 2, 2), 0, 0));
-        
+		
+		//deuxieme ligne
         this.getContentPane().add(this.panel3,  
         new GridBagConstraints(0, 2, 2, 1, 5.0, 1.0, GridBagConstraints.WEST, GridBagConstraints.BOTH,new Insets(2, 2, 2, 2), 0, 0));
         
-        //next row
         this.getContentPane().add(this.panel4,  
         new GridBagConstraints(2, 2, 1, 1, 2.0, 1.0, GridBagConstraints.WEST, GridBagConstraints.BOTH, new Insets(2, 2, 2, 2), 0, 0));
 
-        //new GridBagConstraints(columnNumber, rowNumber, columnSpan, rowSpan, columnWeigth, rowWeigth, alignment, fillType, insets, padX, pady);
+		//new GridBagConstraints(columnNumber, rowNumber, columnSpan, rowSpan, columnWeigth, rowWeigth, alignment, fillType, insets, padX, pady);
+		
+		JButton up = new JButton("up");
+		JButton down = new JButton("down");
+		JButton left = new JButton("left");
+		JButton right = new JButton("right");
+        JButton middle = new JButton("middle");
+        
+        JLabel empty;
 
+        for(int col = 0; col < 3;col++)
+        {
+            for(int row = 0; row < 3;row++)
+            {
+                empty = new JLabel("");
+                if(row == 0 && col == 1)
+                {
+                    panel4.add(left);
+                }else if (row == 1 && col == 0)
+                {
+                    panel4.add(up);
+                }else if (row == 1 && col == 1)
+                {
+                    panel4.add(middle);
+                }else if (row == 1 && col == 2)
+                {
+                    panel4.add(down);
+                }
+                else if (row == 2 && col == 1)
+                {
+                    panel4.add(right);
+                }
+                else
+                {
+                    panel4.add(empty);
+                }   
+            }
+        }	
     }
 
     JPanel getPanelTopLeft()
