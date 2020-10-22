@@ -11,8 +11,9 @@ public class MainFrame extends JFrame{
      *
      */
     private static final long serialVersionUID = 1L;
-    JPanel panel1 = new JPanel(new BorderLayout());
-	JPanel panel2 = new JPanel(new BorderLayout());
+    CardLayout cartes = new CardLayout();
+    JPanel panel1 = new JPanel(cartes);
+	JPanel panel2 = new JPanel(new GridLayout(10,1));
 	JPanel panel3 = new JPanel(new BorderLayout());
     JPanel panel4 = new JPanel(new GridLayout(3,3));
 
@@ -26,6 +27,7 @@ public class MainFrame extends JFrame{
 		this.setMinimumSize(d);
 		this.setLocation(100, 100);
         this.setLayout(new GridBagLayout());
+
        
         //Creation des Border pour pouvoir voir la taille exact des panneaux
         this.panel1.setBorder(BorderFactory.createEtchedBorder());
@@ -53,6 +55,11 @@ public class MainFrame extends JFrame{
 
 		//new GridBagConstraints(columnNumber, rowNumber, columnSpan, rowSpan, columnWeigth, rowWeigth, alignment, fillType, insets, padX, pady);
 		
+
+        //Mise en place du CardLayout en haut à gauche
+
+
+        //Mise en place des boutons d'interaction
 		JButton up = new JButton("up");
 		JButton down = new JButton("down");
 		JButton left = new JButton("left");
@@ -61,34 +68,34 @@ public class MainFrame extends JFrame{
         
         JLabel empty;
 
-        for(int col = 0; col < 3;col++)
+        for(int row = 0; row < 3;row++)
         {
-            for(int row = 0; row < 3;row++)
+            for(int col = 0; col < 3;col++)
             {
                 empty = new JLabel("");
                 if(row == 0 && col == 1)
                 {
-                    panel4.add(left);
+                    panel4.add(up);
                 }else if (row == 1 && col == 0)
                 {
-                    panel4.add(up);
+                    panel4.add(left);
                 }else if (row == 1 && col == 1)
                 {
                     panel4.add(middle);
                 }else if (row == 1 && col == 2)
                 {
-                    panel4.add(down);
+                    panel4.add(right);
                 }
                 else if (row == 2 && col == 1)
                 {
-                    panel4.add(right);
+                    panel4.add(down);
                 }
                 else
                 {
                     panel4.add(empty);
                 }   
             }
-        }	
+        }    
     }
 
     JPanel getPanelTopLeft()

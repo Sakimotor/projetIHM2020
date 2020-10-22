@@ -128,17 +128,14 @@ public class MainTest{
         test.add(testLabel, BorderLayout.CENTER);*/
         fenetre.setVisible(true);
 
-        CardLayout cartes = new CardLayout();
-        JPanel test2 = new JPanel(cartes);
+        CardLayout cartes = new CardLayout() ;
+        JPanel test2 = fenetre.getPanelTopLeft();
 
         test2.setLayout(cartes);
 
         Dimension d = test2.getSize();
-                test2.setPreferredSize(new Dimension(400, 200));
-        System.out.println(d.getWidth());
-        System.out.println(d.getHeight());
-        System.out.println("Working Directory = " + System.getProperty("user.dir"));
-        String directory = "src/fr/iutfbleau/projetIHM2020FI2/test_Costa/";
+                test2.setPreferredSize(new Dimension(1200, 600));
+                String directory = "src/images/";
         File dir = new File(directory);
         String[] img = dir.list();
         String[] images = new String[img.length];
@@ -146,21 +143,21 @@ public class MainTest{
         for (int l = 0; l < img.length; l++) {
 
             if (img[l].endsWith(".png")) {
-                System.out.println(img[l]);
                 images[k] = img[l];
                 k = k + 1;
             }  
 
         }
-        for (int i = 0; i < 2; i++) {
+        for (int i = 0; i < images.length; i++) {
             if (images[i] != null) {
-             d = test2.getSize();
+            
+        ImageIcon image = controller.addImage(directory + images[i], d.getWidth(), d.getHeight());
+        //ImageIcon image = new ImageIcon(directory + images[i]);
+        test2.add(new JLabel(image), BorderLayout.CENTER);
+        System.out.println(directory + images[i]);
+        d = test2.getSize();
         System.out.println(d.getWidth());
         System.out.println(d.getHeight());   
-            System.out.println(directory + images[i]);
-        //ImageIcon image = controller.addImage(directory + images[i], d.getWidth(), d.getHeight());
-            ImageIcon image = controller.addImage(directory + images[i], d.getWidth(), d.getHeight());
-        test2.add(new JLabel(image), BorderLayout.CENTER);
         test2.setBackground(Color.red);
     }
     }
