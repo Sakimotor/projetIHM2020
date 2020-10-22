@@ -65,6 +65,13 @@ public class MainFrame extends JFrame{
 		JButton left = new JButton("left");
 		JButton right = new JButton("right");
         JButton middle = new JButton("middle");
+
+        ButtonListener listen = new ButtonListener();
+        up.addActionListener(listen);
+        down.addActionListener(listen);
+        left.addActionListener(listen);
+        right.addActionListener(listen);
+        middle.addActionListener(listen);
         
         JLabel empty;
 
