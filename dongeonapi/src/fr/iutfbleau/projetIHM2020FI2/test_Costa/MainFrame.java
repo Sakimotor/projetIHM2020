@@ -95,7 +95,8 @@ public class MainFrame extends JFrame{
                     panel4.add(empty);
                 }   
             }
-        }    
+        } 
+        Inventory inv = new Inventory(this);  
     }
 
     JPanel getPanelTopLeft()

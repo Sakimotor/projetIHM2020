@@ -10,7 +10,8 @@ BUILD= build/fr/iutfbleau/projetIHM2020FI2/**/
 
 CLASSFILES = MainController.class \
 			 MainFrame.class \
-			 MainTest.class
+			 MainTest.class \
+			 Inventory.class
 
 JAVAC = javac 
 
@@ -26,6 +27,8 @@ JFLAGS = -encoding UTF8 -d build -classpath build -sourcepath "src"
 
 MainController.class :	$(SOURCED)MainController.java
 	$(JAVAC) $(JFLAGS) $(SOURCED)MainController.java
+Inventory.class :	$(SOURCED)Inventory.java
+	$(JAVAC) $(JFLAGS) $(SOURCED)Inventory.java
 MainFrame.class :	$(SOURCED)MainFrame.java
 	$(JAVAC) $(JFLAGS) $(SOURCED)MainFrame.java
 MainTest.class :	$(SOURCED)MainTest.java
@@ -33,7 +36,7 @@ MainTest.class :	$(SOURCED)MainTest.java
 
 #CHAPITRE 4 : DEPENDANCES AVEC COMMANDES
 
-MainTest : $(CLASSFILES)
+MainTest : $(BUILD)$(CLASSFILES)
 	$(JAVAC) $(JFLAGS) $(SOURCE)API/*.java
 
 #CHAPITRE 5 : NETTOYAGE DES FICHIERS GENERES
