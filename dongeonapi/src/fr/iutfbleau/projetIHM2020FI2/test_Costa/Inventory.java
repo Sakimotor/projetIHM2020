@@ -1,8 +1,6 @@
 package fr.iutfbleau.projetIHM2020FI2.test_Costa;
 
 import javax.swing.*;
-import java.awt.*;
-import java.io.File;
 
 import fr.iutfbleau.projetIHM2020FI2.API.*;
 import fr.iutfbleau.projetIHM2020FI2.MNP.*;

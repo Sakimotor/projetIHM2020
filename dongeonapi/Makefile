@@ -11,6 +11,7 @@ BUILD= build/fr/iutfbleau/projetIHM2020FI2/**/
 CLASSFILES = MainController.class \
 			 MainFrame.class \
 			 MainTest.class \
+			 ButtonPanel.class \
 			 Inventory.class
 
 JAVAC = javac 
@@ -27,6 +28,8 @@ JFLAGS = -encoding UTF8 -d build -classpath build -sourcepath "src"
 
 MainController.class :	$(SOURCED)MainController.java
 	$(JAVAC) $(JFLAGS) $(SOURCED)MainController.java
+ButtonPanel.class :	$(SOURCED)MainController.java
+	$(JAVAC) $(JFLAGS) $(SOURCED)ButtonPanel.java
 Inventory.class :	$(SOURCED)Inventory.java
 	$(JAVAC) $(JFLAGS) $(SOURCED)Inventory.java
 MainFrame.class :	$(SOURCED)MainFrame.java

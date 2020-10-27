@@ -58,52 +58,8 @@ public class MainFrame extends JFrame{
 
         //Mise en place du CardLayout en haut à gauche
 
-
-        //Mise en place des boutons d'interaction
-		JButton up = new JButton("up");
-		JButton down = new JButton("down");
-		JButton left = new JButton("left");
-		JButton right = new JButton("right");
-        JButton middle = new JButton("middle");
-
-        ButtonListener listen = new ButtonListener();
-        up.addActionListener(listen);
-        down.addActionListener(listen);
-        left.addActionListener(listen);
-        right.addActionListener(listen);
-        middle.addActionListener(listen);
-        
-        JLabel empty;
-
-        for(int row = 0; row < 3;row++)
-        {
-            for(int col = 0; col < 3;col++)
-            {
-                empty = new JLabel("");
-                if(row == 0 && col == 1)
-                {
-                    panel4.add(up);
-                }else if (row == 1 && col == 0)
-                {
-                    panel4.add(left);
-                }else if (row == 1 && col == 1)
-                {
-                    panel4.add(middle);
-                }else if (row == 1 && col == 2)
-                {
-                    panel4.add(right);
-                }
-                else if (row == 2 && col == 1)
-                {
-                    panel4.add(down);
-                }
-                else
-                {
-                    panel4.add(empty);
-                }   
-            }
-        } 
         Inventory inv = new Inventory(this);  
+        ButtonPanel buttons = new ButtonPanel(this);
     }
 
     JPanel getPanelTopLeft()
