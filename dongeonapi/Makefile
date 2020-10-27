@@ -12,7 +12,8 @@ CLASSFILES = MainController.class \
 			 MainFrame.class \
 			 MainTest.class \
 			 ButtonPanel.class \
-			 Inventory.class
+			 Inventory.class \
+			 Dessin.class 
 
 JAVAC = javac 
 
@@ -28,10 +29,12 @@ JFLAGS = -encoding UTF8 -d build -classpath build -sourcepath "src"
 
 MainController.class :	$(SOURCED)MainController.java
 	$(JAVAC) $(JFLAGS) $(SOURCED)MainController.java
-ButtonPanel.class :	$(SOURCED)MainController.java
+ButtonPanel.class :	$(SOURCED)ButtonPanel.java
 	$(JAVAC) $(JFLAGS) $(SOURCED)ButtonPanel.java
 Inventory.class :	$(SOURCED)Inventory.java
 	$(JAVAC) $(JFLAGS) $(SOURCED)Inventory.java
+Dessin.class :	$(SOURCED)Dessin.java
+	$(JAVAC) $(JFLAGS) $(SOURCED)Dessin.java
 MainFrame.class :	$(SOURCED)MainFrame.java
 	$(JAVAC) $(JFLAGS) $(SOURCED)MainFrame.java
 MainTest.class :	$(SOURCED)MainTest.java

@@ -1,6 +1,13 @@
-public class Dessin extends  JComponent {
+import javax.swing.JComponent;
 
-	@Override
+public class Dessin extends JComponent {
+
+	/**
+   *
+   */
+  private static final long serialVersionUID = 1L;
+
+  @Override
   protected void paintComponent(Graphics pinceau) {
     // obligatoire : on crée un nouveau pinceau pour pouvoir le modifier plus tard
     Graphics secondPinceau = pinceau.create();
