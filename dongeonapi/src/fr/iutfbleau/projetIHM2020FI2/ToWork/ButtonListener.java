@@ -2,6 +2,9 @@ package fr.iutfbleau.projetIHM2020FI2.ToWork;
 
 import  java.awt.event.*;
 
+import fr.iutfbleau.projetIHM2020FI2.API.*;
+import fr.iutfbleau.projetIHM2020FI2.MNP.*;
+
 public class ButtonListener implements ActionListener {
 	private DongeonCreator dongeon;
 
@@ -14,6 +17,10 @@ public class ButtonListener implements ActionListener {
 		String nom = e.getActionCommand();
 		switch(nom){
 			case "up": System.out.println("up");
+			if(dongeon.getCurrentPiece().getPassage(Direction.NORD) != null)
+			{
+				
+			}
 			break;
 
 			case "down": System.out.println("down");
