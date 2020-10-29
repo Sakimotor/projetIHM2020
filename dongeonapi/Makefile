@@ -2,48 +2,53 @@
 
 # CHAPITRE 1 : BUT FINAL
 
-but : MainTest
+default : MainAll
 
 # CHAPITRE 2 : VARIABLES
 
-BUILD= build/fr/iutfbleau/projetIHM2020FI2/**/
+.SUFFIXES: .java .class
 
-CLASSFILES = MainController.class \
-			 MainFrame.class \
-			 MainTest.class \
-			 ButtonPanel.class \
-			 Inventory.class \
-			 Dessin.class 
+BUILD= build/fr/iutfbleau/projetIHM2020FI2/ToWork/
+
+CLASSFILES = DongeonCreator.class \
+			ButtonPanel.class \
+			ButtonListener.class \
+			Inventory.class \
+			MainFrame.class \
+			MainAll.class
+			 
 
 JAVAC = javac 
 
-SOURCE = src/fr/iutfbleau/projetIHM2020FI2/
+API = src/fr/iutfbleau/projetIHM2020FI2/API/
 
-SOURCED = src/fr/iutfbleau/projetIHM2020FI2/test_Costa/
-
-SOURCEJP = src/fr/iutfbleau/projetIHM2020FI2/test_saki/
+PROJECT = src/fr/iutfbleau/projetIHM2020FI2/ToWork/
 
 JFLAGS = -encoding UTF8 -d build -classpath build -sourcepath "src"
 
 # CHAPITRE 3 : DEPENDANCES (REGLES IMPLICITES)
 
-MainController.class :	$(SOURCED)MainController.java
-	$(JAVAC) $(JFLAGS) $(SOURCED)MainController.java
-ButtonPanel.class :	$(SOURCED)ButtonPanel.java
-	$(JAVAC) $(JFLAGS) $(SOURCED)ButtonPanel.java
-Inventory.class :	$(SOURCED)Inventory.java
-	$(JAVAC) $(JFLAGS) $(SOURCED)Inventory.java
-Dessin.class :	$(SOURCED)Dessin.java
-	$(JAVAC) $(JFLAGS) $(SOURCED)Dessin.java
-MainFrame.class :	$(SOURCED)MainFrame.java
-	$(JAVAC) $(JFLAGS) $(SOURCED)MainFrame.java
-MainTest.class :	$(SOURCED)MainTest.java
-	$(JAVAC) $(JFLAGS) $(SOURCED)MainTest.java
+DongeonCreator.class :	$(PROJECT)DongeonCreator.java
+	$(JAVAC) $(JFLAGS) $(PROJECT)DongeonCreator.java
+
+ButtonPanel.class :	$(PROJECT)ButtonPanel.java
+	$(JAVAC) $(JFLAGS) $(PROJECT)ButtonPanel.java
+
+ButtonListener.class :	$(PROJECT)ButtonListener.java
+	$(JAVAC) $(JFLAGS) $(PROJECT)ButtonListener.java
+
+Inventory.class :	$(PROJECT)Inventory.java
+	$(JAVAC) $(JFLAGS) $(PROJECT)Inventory.java
+
+MainFrame.class :	$(PROJECT)MainFrame.java
+	$(JAVAC) $(JFLAGS) $(PROJECT)MainFrame.java
+
+MainAll.class :	$(PROJECT)MainAll.java
+	$(JAVAC) $(JFLAGS) $(PROJECT)MainAll.java
 
 #CHAPITRE 4 : DEPENDANCES AVEC COMMANDES
 
-MainTest : $(BUILD)$(CLASSFILES)
-	$(JAVAC) $(JFLAGS) $(SOURCE)API/*.java
+MainAll : $(CLASSFILES);
 
 #CHAPITRE 5 : NETTOYAGE DES FICHIERS GENERES
 
@@ -51,8 +56,8 @@ clean :
 	-rm -f $(BUILD)*.class
 
 run:
-	java -classpath build fr.iutfbleau.projetIHM2020FI2.test_Costa.MainTest
+	java -classpath build fr.iutfbleau.projetIHM2020FI2.ToWork.MainAll
 
 #CHAPITRE 6 : BUTS FACTICES
 
-.PHONY : but clean
+.PHONY : default clean

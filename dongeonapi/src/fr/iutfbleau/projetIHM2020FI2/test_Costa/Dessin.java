@@ -1,4 +1,5 @@
 import javax.swing.JComponent;
+import java.awt.Graphics;
 
 public class Dessin extends JComponent {
 

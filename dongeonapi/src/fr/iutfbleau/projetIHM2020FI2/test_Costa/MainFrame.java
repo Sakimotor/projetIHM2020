@@ -18,7 +18,7 @@ public class MainFrame extends JFrame{
     JPanel panel4 = new JPanel(new GridLayout(3,3));
 
 
-    public MainFrame()
+    public MainFrame(DongeonCreator dongeon)
     {
         Dimension d = new Dimension(1600, 900);
 		this.setSize(d);
@@ -59,7 +59,7 @@ public class MainFrame extends JFrame{
         //Mise en place du CardLayout en haut à gauche
 
         Inventory inv = new Inventory(this);  
-        ButtonPanel buttons = new ButtonPanel(this);
+        ButtonPanel buttons = new ButtonPanel(this,dongeon);
     }
 
     JPanel getPanelTopLeft()

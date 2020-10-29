@@ -8,7 +8,7 @@ import java.awt.*;
 
 public class ButtonPanel{
 	private MainFrame frame;
-	public ButtonPanel(MainFrame f)
+	public ButtonPanel(MainFrame f, DongeonCreator d)
 	{
 		this.frame = f;
 
@@ -21,7 +21,7 @@ public class ButtonPanel{
 		JButton right = new JButton("right");
 		JButton middle = new JButton("middle");
 
-		ButtonListener listen = new ButtonListener();
+		ButtonListener listen = new ButtonListener(d);
 		up.addActionListener(listen);
 		down.addActionListener(listen);
 		left.addActionListener(listen);
