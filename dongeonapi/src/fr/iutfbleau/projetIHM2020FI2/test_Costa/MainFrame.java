@@ -32,37 +32,7 @@ public class MainFrame extends JFrame{
         //Creation des Border pour pouvoir voir la taille exact des panneaux
         this.panel1.setBorder(BorderFactory.createEtchedBorder());
         System.out.println(this.panel1.getSize());
-        this.panel1.setLayout(cartes);
-
-        Dimension d = this.panel1.getSize();
-                this.panel1.setPreferredSize(new Dimension(1200, 600));
-                String directory = "src/images/";
-        File dir = new File(directory);
-        String[] img = dir.list();
-        String[] images = new String[img.length];
-        int k = 0;
-        for (int l = 0; l < img.length; l++) {
-
-            if (img[l].endsWith(".png")) {
-                images[k] = img[l];
-                k = k + 1;
-            }  
-
-        }
-        for (int i = 0; i < images.length; i++) {
-            if (images[i] != null) {
-            
-        ImageIcon image = controller.addImage(directory + images[i], d.getWidth(), d.getHeight());
-        //ImageIcon image = new ImageIcon(directory + images[i]);
-        this.panel1.add(new JLabel(image), BorderLayout.CENTER);
-        System.out.println(directory + images[i]);
-        d = this.panel1.getSize();
-        System.out.println(d.getWidth());
-        System.out.println(d.getHeight());   
-        this.panel1.setBackground(Color.red);
-    }
-    }
-        cartes.first(this.panel1);
+       
 
         this.panel2.setBorder(BorderFactory.createEtchedBorder());
 
