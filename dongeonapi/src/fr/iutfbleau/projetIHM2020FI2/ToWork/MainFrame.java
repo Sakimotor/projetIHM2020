@@ -4,8 +4,14 @@ import fr.iutfbleau.projetIHM2020FI2.API.*;
 import fr.iutfbleau.projetIHM2020FI2.MNP.*;
 
 import javax.swing.*;
+import javax.swing.border.EmptyBorder;
 import java.awt.*;
-import java.io.File;
+import java.io.*;
+import javax.imageio.*;
+import java.awt.image.*;
+
+
+import java.util.regex.*;
 
 public class MainFrame extends JFrame{
 	/**
@@ -13,6 +19,7 @@ public class MainFrame extends JFrame{
      */
     private static final long serialVersionUID = 1L;
     CardLayout cartes = new CardLayout();
+    JLabel logField = new JLabel();
     JPanel panel1 = new JPanel(cartes);
 	JPanel panel2 = new JPanel(new GridLayout(10,1));
 	JPanel panel3 = new JPanel(new BorderLayout());
@@ -32,11 +39,10 @@ public class MainFrame extends JFrame{
        
         //Creation des Border pour pouvoir voir la taille exact des panneaux
         this.panel1.setBorder(BorderFactory.createEtchedBorder());
-        System.out.println(this.panel1.getSize());
          this.panel1.setLayout(cartes);
 
-        Dimension d2 = this.panel1.getSize();
-                this.panel1.setPreferredSize(new Dimension(1200, 600));
+        Dimension d2 = new Dimension(1100, 600);
+                this.panel1.setPreferredSize(d2);
                 String directory = "src/images/";
         File dir = new File(directory);
         String[] img = dir.list();
@@ -52,21 +58,29 @@ public class MainFrame extends JFrame{
         }
         for (int i = 0; i < images.length; i++) {
             if (images[i] != null) {
-            
-        ImageIcon image = new ImageIcon(directory + images[i]);
-        this.panel1.add(new JLabel(image), BorderLayout.CENTER);
-        System.out.println(directory + images[i]);
-        d2 = this.panel1.getSize();
-        System.out.println(d.getWidth());
-        System.out.println(d.getHeight());   
+                BufferedImage imagent = null;
+                try {
+                    imagent = ImageIO.read(new File(directory + images[i]));
+                    Image resize = imagent.getScaledInstance(1282, 714,Image.SCALE_SMOOTH);
+                    ImageIcon newicon = new ImageIcon(resize);
+                    this.panel1.add(new JLabel(newicon), Integer.toString(i));
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+                
+ 
         this.panel1.setBackground(Color.red);
     }
     }
-        cartes.first(this.panel1);
+        cartes.show(this.panel1, Integer.toString(0));
 
         this.panel2.setBorder(BorderFactory.createEtchedBorder());
 
         this.panel3.setBorder(BorderFactory.createEtchedBorder());
+        this.panel3.add(this.logField, BorderLayout.NORTH);
+        //this.logField.setBorder(new EmptyBorder(20, 30, 0, 0));
+        this.logField.setText("<html><body style=\"line-height: 80%;\"><br>");
+
 
         this.panel4.setBorder(BorderFactory.createEtchedBorder());
 
@@ -109,4 +123,30 @@ public class MainFrame extends JFrame{
     {
     	return this.panel4;
     }
+
+    public void setCartes(int i) {
+       cartes.show(this.panel1, Integer.toString(i));
+    }
+
+    public void logJeu(String s){
+        Pattern sautligne = Pattern.compile("<br>");
+        Matcher chercheligne = sautligne.matcher(this.logField.getText());
+        int compteurligne = 0;
+        while (chercheligne.find()) compteurligne++;
+        System.out.println(compteurligne);
+        //Suppression du log au bout d'un certain nombre de lignes
+        if (compteurligne > 3)  {
+            System.out.println(s);
+            this.logField.setText("<html><body style=\"line-height: 80%;\"" + s + "<br>");
+        }
+        this.logField.setText(this.logField.getText() + s + "<br>");
+    }
+
+
+    public void rendreVisible() {
+        this.setVisible(true);
+        this.setResizable(false);
+  
+    }
+
 }

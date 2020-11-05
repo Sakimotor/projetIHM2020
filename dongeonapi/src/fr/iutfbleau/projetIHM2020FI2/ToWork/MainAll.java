@@ -4,6 +4,8 @@ public class MainAll {
     public static void main(String[] args) {
         DongeonCreator dungeon = new DongeonCreator();
         MainFrame frame = new MainFrame(dungeon);
-        frame.setVisible(true);
+        dungeon.setMainFrame(frame);
+        dungeon.updateView();
+        frame.rendreVisible();
     }
 }

@@ -3,6 +3,8 @@ package fr.iutfbleau.projetIHM2020FI2.ToWork;
 import fr.iutfbleau.projetIHM2020FI2.API.*;
 import fr.iutfbleau.projetIHM2020FI2.MNP.*;
 
+import java.util.regex.*;
+
 public class DongeonCreator {
     private Piece p0;
     private Piece p1;
@@ -28,9 +30,12 @@ public class DongeonCreator {
     private Passage p8p9;
     
     private Joueur j;
+    private MainFrame frame;
+    private int sorties, cartes;
         
     public DongeonCreator() {
         PassagePieceFactory usinePassagePiece = new PassagePieceFactoryNP();
+        this.sorties = 0;
 
         //    Illustration de l'exemple de dongeon 
 		//
@@ -108,4 +113,139 @@ public class DongeonCreator {
     {
         return this.j.getPiece();
     }
+
+
+    public void setMainFrame(MainFrame f) {
+        this.frame = f;
+
+    }
+
+    public MainFrame getFrame() {
+        return this.frame;
+    }
+
+
+    public void updateView() {
+        String analyse = this.getCurrentPiece().getDescription();
+        getInfosSorties(analyse);
+        Pattern nord = Pattern.compile("NORD");
+        Pattern sud = Pattern.compile("SUD");
+        Pattern ouest = Pattern.compile("OUEST");
+        Pattern est = Pattern.compile("l\\'EST");
+        
+
+        Matcher matchnord = nord.matcher(analyse);
+        Matcher matchsud = sud.matcher(analyse);
+        Matcher matchouest = ouest.matcher(analyse);
+        Matcher matchest = est.matcher(analyse);
+
+        boolean trouvenord = matchnord.find();
+        boolean trouvesud = matchsud.find();
+        boolean trouveouest = matchouest.find();
+        boolean trouveest = matchest.find();
+
+
+        if (this.sorties == 1) {
+            if (trouvenord) this.frame.setCartes(0);
+            else if (trouvesud) this.frame.setCartes(7);
+            else if (trouveouest) this.frame.setCartes(2);
+            else if (trouveest) this.frame.setCartes(1);
+
+        }
+        else if (this.sorties == 2) {
+            if (trouvenord) {
+                if (trouveouest) {
+                    if (trouveest) {
+                        this.frame.setCartes(6);
+                    }
+                    else 
+                    {
+                        this.frame.setCartes(4);
+                    }
+
+                } else  {
+                    if (trouveouest) {
+                        this.frame.setCartes(6);
+                    }
+                    else  {
+                        this.frame.setCartes(3);
+                    }
+             }
+            }
+            else {
+                if (!trouvesud) {
+                    if (trouveouest) {
+                        if (trouveest) {
+                            this.frame.setCartes(5);
+                        }
+                        else {
+                            this.frame.setCartes(2);
+                        }
+                    }
+                    else {
+                        if (trouveest) this.frame.setCartes(1);
+                        else  this.frame.setCartes(7);
+                    }
+                }
+                else {
+                    if (trouveouest) {
+                        if (trouveest) {
+                            this.frame.setCartes(10);
+                        }
+                        else {
+                            this.frame.setCartes(9);
+                        }
+                    }
+                    else {
+                        if (trouveest) this.frame.setCartes(8);
+                        else  this.frame.setCartes(7);
+                    }
+                    
+                }
+            } 
+
+    
+           
+    }
+    else  {
+       if (!trouvesud) this.frame.setCartes(6);
+       else this.frame.setCartes(10);
+    }
+
+}
+    
+ 
+
+    public void setPiece(Passage p){
+        this.j.setPiece(p.getAutrePiece(j.getPiece()));
+        updateView();
+    }
+
+
+
+    public void getInfosSorties(String info) {
+                //On prépare la requête regex
+                Pattern vide = Pattern.compile("La pièce n'a pas de sortie\\.", Pattern.CANON_EQ);
+                Pattern un = Pattern.compile("La pièce a une seule sortie\\.", Pattern.CANON_EQ);
+                Pattern plusieurs = Pattern.compile("La pièce a \\d+ sorties\\.", Pattern.CANON_EQ);
+                //On analyse la description de la salle via des requêtes regex
+                Matcher matchVide = vide.matcher(info);
+                Matcher matchUn = un.matcher(info); 
+                Matcher matchPlusieurs = plusieurs.matcher(info);
+                //On affecte les résultats à des booléens, sinon on ne peut pas exploiter de groupes
+                boolean trouvevide = matchVide.find();
+                boolean trouveun = matchUn.find();
+                boolean trouveplusieurs = matchPlusieurs.find();
+                //On interprète les résultats des requêtes regex
+                if (trouvevide) this.sorties = 0;
+                else if (trouveun) this.sorties = 1;
+                else if (trouveplusieurs)  {
+                    //On récupète la valeur numérique de sorties et on la stocke dans un int
+                    String plusieursfind = matchPlusieurs.group(0);
+                    Pattern nombreSorties = Pattern.compile("\\d+");
+                    Matcher matchsorties = nombreSorties.matcher(plusieursfind);
+                    boolean trouvesorties = matchsorties.find();
+                    if (trouvesorties) this.sorties =  Integer.parseInt(matchsorties.group(0));		
+            }
+        }
 }
