@@ -109,17 +109,26 @@ public class DongeonCreator {
         System.out.print("Création du joueur.\n");
     }
 
+    /** La fonction getCurrentPiece renvoie la piece dans lequelle le joueur est présent
+     * 
+     * 
+     * */
     public Piece getCurrentPiece()
     {
         return this.j.getPiece();
     }
 
-
+    /** La fonction setMainFrame met la JFrame désiré comme la JFrame qu'on utilise
+     * 
+     * */
     public void setMainFrame(MainFrame f) {
         this.frame = f;
 
     }
 
+    /** La fonction getFrame renvoie la JFrame qu'on utilise
+     * 
+     * */
     public MainFrame getFrame() {
         return this.frame;
     }
