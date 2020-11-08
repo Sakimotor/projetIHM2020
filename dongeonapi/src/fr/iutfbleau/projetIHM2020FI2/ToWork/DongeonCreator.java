@@ -3,6 +3,7 @@ package fr.iutfbleau.projetIHM2020FI2.ToWork;
 import fr.iutfbleau.projetIHM2020FI2.API.*;
 import fr.iutfbleau.projetIHM2020FI2.MNP.*;
 
+import java.util.Iterator;
 import java.util.regex.*;
 
 public class DongeonCreator {
@@ -16,6 +17,11 @@ public class DongeonCreator {
     private Piece p7;
     private Piece p8;	
     private Piece p9;
+    
+    private Passage trouvenord;
+    private Passage trouvesud;
+    private Passage trouveouest;
+    private Passage trouveest;
 
     private Passage p0p1;
     private Passage p0p2;
@@ -30,8 +36,11 @@ public class DongeonCreator {
     private Passage p8p9;
     
     private Joueur j;
+    private ContientTrucs conteneur;
     private MainFrame frame;
-    private int sorties, cartes;
+    private MapFrame map;
+
+    private int sorties;
         
     public DongeonCreator() {
         PassagePieceFactory usinePassagePiece = new PassagePieceFactoryNP();
@@ -107,64 +116,49 @@ public class DongeonCreator {
         this.j = new JoueurNP();
 		this.j.setPiece(p0);     //on met le jouer en piece p0
         System.out.print("Création du joueur.\n");
+
+        this.map = new MapFrame(null);
     }
 
-    /** La fonction getCurrentPiece renvoie la piece dans lequelle le joueur est présent
-     * 
-     * 
-     * */
     public Piece getCurrentPiece()
     {
         return this.j.getPiece();
     }
 
-    /** La fonction setMainFrame met la JFrame désiré comme la JFrame qu'on utilise
-     * 
-     * */
+
     public void setMainFrame(MainFrame f) {
         this.frame = f;
 
     }
 
-    /** La fonction getFrame renvoie la JFrame qu'on utilise
-     * 
-     * */
     public MainFrame getFrame() {
         return this.frame;
     }
 
+    public MapFrame getMap() {
+        return this.map;
+    }
 
     public void updateView() {
-        String analyse = this.getCurrentPiece().getDescription();
-        getInfosSorties(analyse);
-        Pattern nord = Pattern.compile("NORD");
-        Pattern sud = Pattern.compile("SUD");
-        Pattern ouest = Pattern.compile("OUEST");
-        Pattern est = Pattern.compile("l\\'EST");
-        
-
-        Matcher matchnord = nord.matcher(analyse);
-        Matcher matchsud = sud.matcher(analyse);
-        Matcher matchouest = ouest.matcher(analyse);
-        Matcher matchest = est.matcher(analyse);
-
-        boolean trouvenord = matchnord.find();
-        boolean trouvesud = matchsud.find();
-        boolean trouveouest = matchouest.find();
-        boolean trouveest = matchest.find();
+        Piece p = this.getCurrentPiece();
+        this.sorties = p.combienPassages();	
+        this.trouvenord = p.getPassage(Direction.NORD);
+        this.trouvesud = p.getPassage(Direction.SUD);
+        this.trouveouest = p.getPassage(Direction.OUEST);
+        this.trouveest = p.getPassage(Direction.EST);
 
 
         if (this.sorties == 1) {
-            if (trouvenord) this.frame.setCartes(0);
-            else if (trouvesud) this.frame.setCartes(7);
-            else if (trouveouest) this.frame.setCartes(2);
-            else if (trouveest) this.frame.setCartes(1);
+            if (trouvenord != null) this.frame.setCartes(0);
+            else if (trouvesud != null) this.frame.setCartes(7);
+            else if (trouveouest != null) this.frame.setCartes(2);
+            else if (trouveest != null) this.frame.setCartes(1);
 
         }
         else if (this.sorties == 2) {
-            if (trouvenord) {
-                if (trouveouest) {
-                    if (trouveest) {
+            if (trouvenord != null) {
+                if (trouveouest != null) {
+                    if (trouveest != null) {
                         this.frame.setCartes(6);
                     }
                     else 
@@ -173,7 +167,7 @@ public class DongeonCreator {
                     }
 
                 } else  {
-                    if (trouveouest) {
+                    if (trouveouest != null) {
                         this.frame.setCartes(6);
                     }
                     else  {
@@ -182,9 +176,9 @@ public class DongeonCreator {
              }
             }
             else {
-                if (!trouvesud) {
-                    if (trouveouest) {
-                        if (trouveest) {
+                if (trouvesud == null) {
+                    if (trouveouest != null) {
+                        if (trouveest != null) {
                             this.frame.setCartes(5);
                         }
                         else {
@@ -192,13 +186,13 @@ public class DongeonCreator {
                         }
                     }
                     else {
-                        if (trouveest) this.frame.setCartes(1);
+                        if (trouveest != null) this.frame.setCartes(1);
                         else  this.frame.setCartes(7);
                     }
                 }
                 else {
-                    if (trouveouest) {
-                        if (trouveest) {
+                    if (trouveouest != null) {
+                        if (trouveest != null) {
                             this.frame.setCartes(10);
                         }
                         else {
@@ -206,7 +200,7 @@ public class DongeonCreator {
                         }
                     }
                     else {
-                        if (trouveest) this.frame.setCartes(8);
+                        if (trouveest != null) this.frame.setCartes(8);
                         else  this.frame.setCartes(7);
                     }
                     
@@ -217,7 +211,7 @@ public class DongeonCreator {
            
     }
     else  {
-       if (!trouvesud) this.frame.setCartes(6);
+       if (trouvesud == null) this.frame.setCartes(6);
        else this.frame.setCartes(10);
     }
 
@@ -228,33 +222,12 @@ public class DongeonCreator {
     public void setPiece(Passage p){
         this.j.setPiece(p.getAutrePiece(j.getPiece()));
         updateView();
+        Iterator<Piece> listepieces = j.getVisited();
+        this.map.updateMap(listepieces, p);
     }
 
 
 
-    public void getInfosSorties(String info) {
-                //On prépare la requête regex
-                Pattern vide = Pattern.compile("La pièce n'a pas de sortie\\.", Pattern.CANON_EQ);
-                Pattern un = Pattern.compile("La pièce a une seule sortie\\.", Pattern.CANON_EQ);
-                Pattern plusieurs = Pattern.compile("La pièce a \\d+ sorties\\.", Pattern.CANON_EQ);
-                //On analyse la description de la salle via des requêtes regex
-                Matcher matchVide = vide.matcher(info);
-                Matcher matchUn = un.matcher(info); 
-                Matcher matchPlusieurs = plusieurs.matcher(info);
-                //On affecte les résultats à des booléens, sinon on ne peut pas exploiter de groupes
-                boolean trouvevide = matchVide.find();
-                boolean trouveun = matchUn.find();
-                boolean trouveplusieurs = matchPlusieurs.find();
-                //On interprète les résultats des requêtes regex
-                if (trouvevide) this.sorties = 0;
-                else if (trouveun) this.sorties = 1;
-                else if (trouveplusieurs)  {
-                    //On récupète la valeur numérique de sorties et on la stocke dans un int
-                    String plusieursfind = matchPlusieurs.group(0);
-                    Pattern nombreSorties = Pattern.compile("\\d+");
-                    Matcher matchsorties = nombreSorties.matcher(plusieursfind);
-                    boolean trouvesorties = matchsorties.find();
-                    if (trouvesorties) this.sorties =  Integer.parseInt(matchsorties.group(0));		
-            }
-        }
+
+
 }

@@ -73,4 +73,5 @@ public class ContientTrucsNP implements ContientTrucs{
     public int combienTrucs(){
     	return this.contenu.size();
     }
+
 }

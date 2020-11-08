@@ -16,6 +16,7 @@ public class ButtonPanel{
 		JPanel buttonPanel = frame.getPanelBottomRight();
 		buttonPanel.setLayout(new GridLayout(3,3));
 		//Mise en place des boutons d'interaction
+		JButton map = new JButton("MAP");
 		JButton up = new JButton("up");
 		JButton down = new JButton("down");
 		JButton left = new JButton("left");
@@ -23,6 +24,7 @@ public class ButtonPanel{
 		JButton middle = new JButton("middle");
 
 		ButtonListener listen = new ButtonListener(d);
+		map.addActionListener(listen);
 		up.addActionListener(listen);
 		down.addActionListener(listen);
 		left.addActionListener(listen);
@@ -36,7 +38,10 @@ public class ButtonPanel{
 			for(int col = 0; col < 3;col++)
 			{
 				empty = new JLabel("");
-				if(row == 0 && col == 1)
+				if(row == 0 && col == 0){
+					buttonPanel.add(map);
+				}
+				else if(row == 0 && col == 1)
 				{
 					buttonPanel.add(up);
 				}else if (row == 1 && col == 0)

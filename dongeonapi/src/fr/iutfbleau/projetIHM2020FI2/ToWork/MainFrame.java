@@ -133,10 +133,8 @@ public class MainFrame extends JFrame{
         Matcher chercheligne = sautligne.matcher(this.logField.getText());
         int compteurligne = 0;
         while (chercheligne.find()) compteurligne++;
-        System.out.println(compteurligne);
         //Suppression du log au bout d'un certain nombre de lignes
         if (compteurligne > 3)  {
-            System.out.println(s);
             this.logField.setText("<html><body style=\"line-height: 80%;\"" + s + "<br>");
         }
         this.logField.setText(this.logField.getText() + s + "<br>");
