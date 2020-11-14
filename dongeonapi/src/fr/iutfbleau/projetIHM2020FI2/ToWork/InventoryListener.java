@@ -1,16 +1,21 @@
 package fr.iutfbleau.projetIHM2020FI2.ToWork;
 
-
 import java.awt.event.*;
 import javax.swing.*;
 
+import fr.iutfbleau.projetIHM2020FI2.API.Joueur;
+
 public class InventoryListener implements MouseListener {
+    private Inventory invent;
+    public InventoryListener(Inventory inventory) {
+        this.invent = inventory;
+    }
 
     @Override
     public void mouseClicked(MouseEvent e) {
-       for (int i = 0; i < 10; i++) {
+       for (int i = 0; i < 4; i++) {
            if (((JLabel) e.getSource()).getName().equals("obj"+i)){
-               System.out.println("obj"+i);
+            this.invent.utiliserObjet(i);
            }
 
        }

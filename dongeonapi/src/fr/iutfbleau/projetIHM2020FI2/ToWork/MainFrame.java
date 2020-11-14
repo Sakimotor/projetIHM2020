@@ -103,7 +103,7 @@ public class MainFrame extends JFrame{
 
         //Mise en place du CardLayout en haut à gauche
 
-        Inventory inv = new Inventory(this);  
+        
         ButtonPanel buttons = new ButtonPanel(this,dongeon);
     }
 
@@ -134,7 +134,7 @@ public class MainFrame extends JFrame{
         int compteurligne = 0;
         while (chercheligne.find()) compteurligne++;
         //Suppression du log au bout d'un certain nombre de lignes
-        if (compteurligne > 3)  {
+        if (compteurligne > 4)  {
             this.logField.setText("<html><body style=\"line-height: 80%;\"" + s + "<br>");
         }
         this.logField.setText(this.logField.getText() + s + "<br>");

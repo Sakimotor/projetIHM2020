@@ -17,11 +17,11 @@ public class ButtonPanel{
 		buttonPanel.setLayout(new GridLayout(3,3));
 		//Mise en place des boutons d'interaction
 		JButton map = new JButton("MAP");
-		JButton up = new JButton("up");
-		JButton down = new JButton("down");
-		JButton left = new JButton("left");
-		JButton right = new JButton("right");
-		JButton middle = new JButton("middle");
+		JButton up = new JButton("Haut");
+		JButton down = new JButton("Bas");
+		JButton left = new JButton("Gauche");
+		JButton right = new JButton("Droite");
+		JButton middle = new JButton("Ramasser");
 
 		ButtonListener listen = new ButtonListener(d);
 		map.addActionListener(listen);

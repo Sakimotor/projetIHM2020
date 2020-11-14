@@ -5,7 +5,7 @@ public class MainAll {
         DongeonCreator dungeon = new DongeonCreator();
         MainFrame frame = new MainFrame(dungeon);
         dungeon.setMainFrame(frame);
-        dungeon.updateView();
         frame.rendreVisible();
+        dungeon.updateView();
     }
 }

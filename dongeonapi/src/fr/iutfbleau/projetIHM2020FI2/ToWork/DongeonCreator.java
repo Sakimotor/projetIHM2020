@@ -6,6 +6,8 @@ import fr.iutfbleau.projetIHM2020FI2.MNP.*;
 import java.util.Iterator;
 import java.util.regex.*;
 
+import javax.swing.JOptionPane;
+
 public class DongeonCreator {
     private Piece p0;
     private Piece p1;
@@ -39,6 +41,9 @@ public class DongeonCreator {
     private ContientTrucs conteneur;
     private MainFrame frame;
     private MapFrame map;
+
+    private TrucFactory usineTruc;
+    private Inventory inv;
 
     private int sorties;
         
@@ -117,6 +122,28 @@ public class DongeonCreator {
 		this.j.setPiece(p0);     //on met le jouer en piece p0
         System.out.print("Création du joueur.\n");
 
+
+        //Une usinePassagePiece pour produire des trucs.
+		 usineTruc = new TrucFactoryNP();
+		Truc t0 = usineTruc.newTruc(TypeTruc.ALCOOL,"une bouteille de rhum hors d'âge");
+		Truc t1 = usineTruc.newTruc(TypeTruc.CLE,"une clé en bronze");
+		Truc t2 = usineTruc.newTruc(TypeTruc.EAU,"une cruche d'eau");
+		Truc t3 = usineTruc.newTruc(TypeTruc.EAU,"une gourde d'eau");
+		Truc t4 = usineTruc.newTruc(TypeTruc.EAU,"de l'eau");	
+        Truc t5 = usineTruc.newTruc(TypeTruc.EAU,"du Cola coupé à l'eau");
+        Truc t6 = usineTruc.newTruc(TypeTruc.GOODIES,"une bourse en cuir avec 10 euros");
+        Truc t7 = usineTruc.newTruc(TypeTruc.GOODIES,"une bourse en cuir avec 10 euros");
+        Truc t8 = usineTruc.newTruc(TypeTruc.GOODIES,"une bourse en cuir avec 10 euros");
+        Truc t9 = usineTruc.newTruc(TypeTruc.GOODIES,"une bourse en cuir avec 10 euros");
+        Truc t10 = usineTruc.newTruc(TypeTruc.GOODIES,"une bourse en cuir avec 10 euros");
+        Truc t11 = usineTruc.newTruc(TypeTruc.GOODIES,"une bourse en cuir avec 10 euros");
+        
+        if (
+        this.p0.addTruc(t0)&&this.p0.addTruc(t1)&&this.p0.addTruc(t2)&&this.p0.addTruc(t3)&&
+        this.p0.addTruc(t4)&&this.p0.addTruc(t5)&&this.p3.addTruc(t6)&&this.p5.addTruc(t7)&&
+        this.p4.addTruc(t8)&&this.p2.addTruc(t9)&&this.p6.addTruc(t10)&&this.p8.addTruc(t11)) {
+			System.out.print("Ajout des objets dans les pièces du dongeon.\n");
+        }
         this.map = new MapFrame(null);
     }
 
@@ -128,11 +155,15 @@ public class DongeonCreator {
 
     public void setMainFrame(MainFrame f) {
         this.frame = f;
+        this.inv = new Inventory(this.frame, this);
+        this.inv.setup();
+        System.out.print("Création des objets.\n");
 
     }
 
     public MainFrame getFrame() {
         return this.frame;
+        
     }
 
     public MapFrame getMap() {
@@ -140,6 +171,17 @@ public class DongeonCreator {
     }
 
     public void updateView() {
+        StringBuilder sb = new StringBuilder();
+        String logging = this.getCurrentPiece().getDescription();
+        for (int i = 0; i < logging.length(); i++) {
+            if (i > 0 && (i % 190 == 0)) {
+                if(logging.charAt(i) != ' ') sb.append("-<br>-");
+                else sb.append("<br>");
+            }
+        
+            sb.append(logging.charAt(i));
+        } 
+        this.frame.logJeu(sb.toString());
         Piece p = this.getCurrentPiece();
         this.sorties = p.combienPassages();	
         this.trouvenord = p.getPassage(Direction.NORD);
@@ -214,10 +256,35 @@ public class DongeonCreator {
        if (trouvesud == null) this.frame.setCartes(6);
        else this.frame.setCartes(10);
     }
+    if (this.j.getPiece().combienTrucs() == 1) JOptionPane.showMessageDialog( this.frame, 
+    "La pièce dans laquelle vous vous situez\ncontient un objet !","Objets à ramasser", JOptionPane.INFORMATION_MESSAGE);
+    else if (this.j.getPiece().combienTrucs() > 1) JOptionPane.showMessageDialog( this.frame, 
+    "La pièce dans laquelle vous vous situez\ncontient plusieurs objets !","Objets à ramasser", JOptionPane.INFORMATION_MESSAGE);
 
 }
     
+    public void ramasserObjet() {
+        Iterator<Truc> objets = this.j.getPiece().getTrucs();
+        if (j.combienTrucs() > 100) JOptionPane.showMessageDialog( this.frame, 
+        "Votre inventaire est rempli, veuillez libérer\n une case avant de ramasser autre chose !","Inventaire Rempli", JOptionPane.ERROR_MESSAGE);
+        boolean ramasser = false;
+        while (objets.hasNext() && !ramasser) {
+        Truc t = objets.next();    
+        int retour = JOptionPane.showConfirmDialog(this.frame, "Voulez-vous ramasser " + t.getDescription() + " ?" , "Ramasser ?", JOptionPane.YES_NO_OPTION);
+        if (retour == 0 ) {
+        ramasser = true;
+        this.j.addTruc(t);
+        this.j.getPiece().removeTruc(t);
+        updateView();
+        this.inv.setup();
+        }
+        } 
+
+    }
  
+    public Joueur getJoueur() {
+        return this.j;
+    }
 
     public void setPiece(Passage p){
         this.j.setPiece(p.getAutrePiece(j.getPiece()));
@@ -225,6 +292,8 @@ public class DongeonCreator {
         Iterator<Piece> listepieces = j.getVisited();
         this.map.updateMap(listepieces, p);
     }
+
+
 
 
 

@@ -1,6 +1,9 @@
 package fr.iutfbleau.projetIHM2020FI2.ToWork;
 
+import java.awt.Color;
 import java.awt.Dimension;
+import java.lang.ProcessBuilder.Redirect.Type;
+import java.util.Iterator;
 
 import javax.swing.*;
 
@@ -8,25 +11,93 @@ import fr.iutfbleau.projetIHM2020FI2.API.*;
 import fr.iutfbleau.projetIHM2020FI2.MNP.*;
 
 public class Inventory{
-	public MainFrame frame;
-	public Inventory(MainFrame f)
+    public MainFrame frame;
+    private JLabel[] items;
+    private JPanel panel;
+    private Iterator<Truc> listetrucs;
+    private DongeonCreator donjon;
+    private Joueur jouj;
+	public Inventory(MainFrame f, DongeonCreator d)
 	{
 		this.frame = f;
-        JPanel panel = frame.getPanelTopRight();
-        JLabel[] items = new JLabel[10];
-        int i = 0;
-        String text = "";
-        TrucFactory usineTruc = new TrucFactoryNP();
-        
-        for (i=0;i<10 ;i++ ) {
-            items[i] = new JLabel("Objet n°" + i);
-            items[i].setName("obj"+i);
-            items[i].setBorder(BorderFactory.createEtchedBorder());
+        this.panel = frame.getPanelTopRight();
+        this.items = new JLabel[4];
+        this.donjon = d;
+        this.jouj = donjon.getJoueur();
+        for (int i=0;i<4 ;i++ ) {
+            this.items[i] = new JLabel();
+            this.items[i].setName("obj"+i);
+            this.items[i].setBorder(BorderFactory.createEtchedBorder());
+            this.panel.add(items[i]);
+            this.items[i].addMouseListener(new InventoryListener(this));
         }
+    }
 
-        for (i=0;i<10 ;i++) {
-            panel.add(items[i]);
-            items[i].addMouseListener(new InventoryListener());
+    public void setup() {
+        this.jouj = donjon.getJoueur();
+        this.listetrucs = this.jouj.getTrucs();
+        int i = 0;
+        int compteuralcool = 0, compteurgoodies = 0, compteurcle = 0, compteureau = 0;
+        while (this.listetrucs.hasNext()) {
+            Truc t = this.listetrucs.next();
+            if (t.getTypeTruc() == TypeTruc.ALCOOL) { 
+                compteuralcool = compteuralcool + 1;
+            }
+            else if (t.getTypeTruc() == TypeTruc.GOODIES) { 
+                compteurgoodies = compteurgoodies + 1;
+            }
+            else if (t.getTypeTruc() == TypeTruc.CLE) { 
+                compteurcle = compteurcle + 1;
+            }
+            else if (t.getTypeTruc() == TypeTruc.EAU) {
+                compteureau = compteureau + 1;
+            }
+            
+            i = i + 1 ;
         }
-	}
+        this.items[0].setForeground(Color.red);
+        this.items[0].setText("Alcool: " + compteuralcool);
+        this.items[1].setForeground(Color.black);
+        this.items[1].setText("Goodies: " + compteurgoodies);
+        this.items[2].setForeground(Color.orange);
+        this.items[2].setText("Clés: " + compteurcle);
+        this.items[3].setForeground(Color.blue);
+        this.items[3].setText("Eau: " + compteureau);
+
+    }
+    
+
+
+    public void utiliserObjet(int j){
+        this.jouj = donjon.getJoueur();
+        this.listetrucs = this.jouj.getTrucs();
+        boolean used = false;
+        while (this.listetrucs.hasNext() && !used) {
+        Truc t = this.listetrucs.next();
+        if (j == 0 && t.getTypeTruc() == TypeTruc.ALCOOL) { this.jouj.agir(t);
+        System.out.println("Action: alcool");
+        used = true; 
+        }
+        else if (j == 1 && t.getTypeTruc() == TypeTruc.GOODIES) { 
+            System.out.println("Action: goodies");
+            JOptionPane.showMessageDialog( this.frame, 
+        "Les goodies sont inutilisables et ne servent qu'à\nla collection !","Erreur utilisation de goodie", JOptionPane.ERROR_MESSAGE); 
+            used = true; 
+            }
+        else if (j == 2 && t.getTypeTruc() == TypeTruc.CLE) {
+            System.out.println("Action: clé");
+            JOptionPane.showMessageDialog( this.frame, 
+        "Les clés sont utilisées automatiquement pour ouvrir\nun passage verrouillé !","Erreur utilisation de clé", JOptionPane.ERROR_MESSAGE); 
+            used = true; 
+            }
+        else if (j == 3 && t.getTypeTruc() == TypeTruc.EAU) { this.jouj.agir(t);
+            System.out.println("Action: eau"); 
+            used = true; 
+            }
+        }
+        setup();
+    }
+
+
+
 }

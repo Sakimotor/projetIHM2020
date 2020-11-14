@@ -115,7 +115,7 @@ public class JoueurNP extends ContientTrucsNP implements Joueur{
     	if (t == null){
     		return false;
     	}
-    	else if (super.containsTruc(t))
+    	else if (!super.containsTruc(t))
     		throw new IllegalStateException("le joueur ne porte pas l'objet");
         else if (Objects.equals(t.getTypeTruc(),TypeTruc.ALCOOL)){
         	super.removeTruc(t);

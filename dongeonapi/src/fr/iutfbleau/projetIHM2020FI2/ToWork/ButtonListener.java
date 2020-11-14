@@ -18,9 +18,8 @@ public class ButtonListener implements ActionListener {
 	public void actionPerformed(ActionEvent e) {
 		String nom = e.getActionCommand();
 		Passage p = dongeon.getCurrentPiece().getPassage(Direction.NORD);
-		String info = dongeon.getCurrentPiece().getDescription();
 		switch(nom){
-			case "up":
+			case "Haut":
 			p = dongeon.getCurrentPiece().getPassage(Direction.NORD);
 			if( p != null && p.agir(null))
 			{
@@ -28,10 +27,10 @@ public class ButtonListener implements ActionListener {
 
 				this.dongeon.setPiece(p);
 			}
-			else this.dongeon.getFrame().logJeu("Porte du nord verrouillée.");
+			else this.dongeon.getFrame().logJeu("Porte du nord inexistante.");
 			break;
 
-			case "down": 
+			case "Bas": 
 			 p = dongeon.getCurrentPiece().getPassage(Direction.SUD);
 			if( p != null && p.agir(null))
 			{
@@ -39,10 +38,10 @@ public class ButtonListener implements ActionListener {
 
 				this.dongeon.setPiece(p);
 			}
-			else this.dongeon.getFrame().logJeu("Porte du sud verrouillée.");
+			else this.dongeon.getFrame().logJeu("Porte du sud inexistante.");
 			break;
 
-			case "left": 
+			case "Gauche": 
 			 p = dongeon.getCurrentPiece().getPassage(Direction.OUEST);
 			if( p != null && p.agir(null))
 			{
@@ -50,10 +49,10 @@ public class ButtonListener implements ActionListener {
 
 				this.dongeon.setPiece(p);
 			}
-			else this.dongeon.getFrame().logJeu("Porte de l'ouest verrouillée.");
+			else this.dongeon.getFrame().logJeu("Porte de l'ouest inexistante.");
 			break;
 
-			case "right": 
+			case "Droite": 
 			 p = dongeon.getCurrentPiece().getPassage(Direction.EST);
 			if( p != null && p.agir(null))
 			{
@@ -61,11 +60,11 @@ public class ButtonListener implements ActionListener {
 
 				this.dongeon.setPiece(p);
 			}
-			else this.dongeon.getFrame().logJeu("Porte de l'est verrouillée.");
+			else this.dongeon.getFrame().logJeu("Porte de l'est inexistante.");
 			break;
 
-			case "middle": 
-			this.dongeon.getFrame().logJeu(info + "");
+			case "Ramasser": 
+				this.dongeon.ramasserObjet();
 			break;
 
 			case "MAP":
