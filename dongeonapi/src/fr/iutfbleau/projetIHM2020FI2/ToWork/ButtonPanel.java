@@ -18,11 +18,11 @@ public class ButtonPanel{
         gl.setVgap(5); // 5 pixels d'espace entre les lignes (V comme Vertical)
 		buttonPanel.setLayout(gl);
 		//Mise en place des boutons d'interaction
-		JButton up = new JButton("Haut");
+		JButton up = new JButton("Devant");
 		up.setFocusPainted(false);
 		up.setBackground(Color.BLACK);
 		up.setForeground(Color.WHITE);
-		JButton down = new JButton("Bas");
+		JButton down = new JButton("Se Retourner");
 		down.setFocusPainted(false);
 		down.setBackground(Color.BLACK);
 		down.setForeground(Color.WHITE);
@@ -34,7 +34,7 @@ public class ButtonPanel{
 		right.setFocusPainted(false);
 		right.setBackground(Color.BLACK);
 		right.setForeground(Color.WHITE);
-		JButton middle = new JButton("Ramasser");
+		JButton middle = new JButton("Inspecter");
 		middle.setFocusPainted(false);
 		middle.setBackground(Color.BLACK);
 		middle.setForeground(Color.WHITE);

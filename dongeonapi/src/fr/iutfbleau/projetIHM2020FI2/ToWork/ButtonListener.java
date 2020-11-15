@@ -24,53 +24,34 @@ public class ButtonListener implements ActionListener {
 	 */
 	public void actionPerformed(ActionEvent e) {
 		String nom = e.getActionCommand();
-		Passage p = dongeon.getCurrentPiece().getPassage(Direction.NORD);
+		Passage p = dongeon.getCurrentPiece().getPassage(dongeon.getDirection());
 		switch(nom){
-			case "Haut":
-			p = dongeon.getCurrentPiece().getPassage(Direction.NORD);
+			case "Devant":
 			if( p != null && p.agir(null))
 			{
-				this.dongeon.getFrame().logJeu("Le joueur ouvre la porte au nord.");
+				this.dongeon.getFrame().logJeu("Le joueur ouvre la porte devant lui.");
 
 				this.dongeon.setPiece(p);
 			}
-			else this.dongeon.getFrame().logJeu("Porte du nord inexistante.");
+			else this.dongeon.getFrame().logJeu("Porte inexistante.");
 			break;
 
-			case "Bas": 
-			 p = dongeon.getCurrentPiece().getPassage(Direction.SUD);
-			if( p != null && p.agir(null))
-			{
-				this.dongeon.getFrame().logJeu("Le joueur ouvre la porte au sud.");
-
-				this.dongeon.setPiece(p);
-			}
-			else this.dongeon.getFrame().logJeu("Porte du sud inexistante.");
+			case "Se Retourner": 
+			this.dongeon.retourner();
+				this.dongeon.getFrame().logJeu("Le joueur se retourne.");
 			break;
 
 			case "Gauche": 
-			 p = dongeon.getCurrentPiece().getPassage(Direction.OUEST);
-			if( p != null && p.agir(null))
-			{
-				this.dongeon.getFrame().logJeu("Le joueur ouvre la porte à l'ouest.");
-
-				this.dongeon.setPiece(p);
-			}
-			else this.dongeon.getFrame().logJeu("Porte de l'ouest inexistante.");
+			this.dongeon.gauche();
+				this.dongeon.getFrame().logJeu("Le joueur tourne à gauche.");
 			break;
 
-			case "Droite": 
-			 p = dongeon.getCurrentPiece().getPassage(Direction.EST);
-			if( p != null && p.agir(null))
-			{
-				this.dongeon.getFrame().logJeu("Le joueur ouvre la porte à l'est.");
-
-				this.dongeon.setPiece(p);
-			}
-			else this.dongeon.getFrame().logJeu("Porte de l'est inexistante.");
+			case "Droite":
+				this.dongeon.droite();
+				this.dongeon.getFrame().logJeu("Le joueur tourne à droite.");
 			break;
 
-			case "Ramasser": 
+			case "Inspecter": 
 				this.dongeon.ramasserObjet();
 			break;
 

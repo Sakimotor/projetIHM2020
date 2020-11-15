@@ -1,6 +1,5 @@
 package fr.iutfbleau.projetIHM2020FI2.ToWork;
 
-import org.mariadb.jdbc.*;
 import java.sql.*;
 import javax.swing.*;
 import java.awt.*;

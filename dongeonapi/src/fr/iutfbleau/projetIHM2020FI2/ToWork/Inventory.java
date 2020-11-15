@@ -1,10 +1,10 @@
 package fr.iutfbleau.projetIHM2020FI2.ToWork;
 
 import java.awt.Color;
+import java.awt.Font;
 import java.util.Iterator;
 
 import javax.swing.*;
-import java.awt.*;
 
 import fr.iutfbleau.projetIHM2020FI2.API.*;
 
@@ -18,6 +18,7 @@ public class Inventory{
     private JButton save;
     private JButton load;
     private JButton map;
+    private JLabel cardinal;
     private Iterator<Truc> listetrucs;
     private DongeonCreator donjon;
     private Joueur jouj;
@@ -32,10 +33,12 @@ public class Inventory{
             this.items[i] = new JLabel();
             this.items[i].setName("obj"+i);
             this.items[i].setBorder(BorderFactory.createEtchedBorder());
+            this.items[i].setFont(new Font("Arial", Font.BOLD, 27));
+            this.items[i].setHorizontalAlignment(JLabel.CENTER);
             this.panel.add(items[i]);
             this.items[i].addMouseListener(new InventoryListener(this));
         }
-        this.panel.add(Box.createHorizontalStrut(50));
+        this.panel.add(Box.createHorizontalStrut(1));
         this.save = new JButton("Sauvegarder La Partie");
         this.save.setFocusPainted(false);
         this.save.setBackground(new Color(230, 227, 255));
@@ -55,6 +58,14 @@ public class Inventory{
         this.save.addActionListener(new ButtonListener(this.donjon));
         this.load.addActionListener(new ButtonListener(this.donjon));
         this.map.addActionListener(new ButtonListener(this.donjon));
+
+
+        this.cardinal = new JLabel("Direction : NORD");
+        this.cardinal.setFont(new Font("Arial", Font.BOLD, 35));
+        this.cardinal.setHorizontalAlignment(JLabel.CENTER);
+        this.panel.add(this.cardinal);
+
+
     }
 
     /*
@@ -89,7 +100,7 @@ public class Inventory{
         this.items[0].setText("Alcool: " + compteuralcool);
         this.items[1].setForeground(Color.black);
         this.items[1].setText("Goodies: " + compteurgoodies);
-        this.items[2].setForeground(Color.orange);
+        this.items[2].setForeground(new Color(227, 190, 89));
         this.items[2].setText("Clés: " + compteurcle);
         this.items[3].setForeground(Color.blue);
         this.items[3].setText("Eau: " + compteureau);
@@ -97,6 +108,12 @@ public class Inventory{
     }
     
 
+    public void changerDirection() {
+        if (this.donjon.getDirection() == Direction.NORD) this.cardinal.setText("Direction : NORD");
+        else if (this.donjon.getDirection() == Direction.EST) this.cardinal.setText("Direction : EST");
+        else if (this.donjon.getDirection() == Direction.SUD) this.cardinal.setText("Direction : SUD");
+       else this.cardinal.setText("Direction : OUEST");
+    }
 
     
     /**

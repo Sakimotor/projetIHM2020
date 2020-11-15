@@ -40,7 +40,7 @@ public class MainFrame extends JFrame{
         this.panel1.setBorder(BorderFactory.createEtchedBorder());
          this.panel1.setLayout(cartes);
 
-        Dimension d2 = new Dimension(1100, 600);
+        Dimension d2 = new Dimension(1220, 600);
                 this.panel1.setPreferredSize(d2);
                 String directory = "src/images/";
         File dir = new File(directory);
@@ -150,6 +150,7 @@ public class MainFrame extends JFrame{
      */
     public void setCartes(int i) {
        cartes.show(this.panel1, Integer.toString(i));
+       System.out.println(i);
     }
 
     
