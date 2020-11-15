@@ -7,8 +7,11 @@ import javax.swing.*;
 
 import fr.iutfbleau.projetIHM2020FI2.API.*;
 
+/*
+* Classe qui gère l'inventaire du joueur
+*/
 public class Inventory{
-    public MainFrame frame;
+    private MainFrame frame;
     private JLabel[] items;
     private JPanel panel;
     private Iterator<Truc> listetrucs;
@@ -30,11 +33,17 @@ public class Inventory{
         }
     }
 
+    /*
+    * Méthode qui met à jour la liste d'objets de l'inventaire
+    */
     public void setup() {
         this.jouj = donjon.getJoueur();
         this.listetrucs = this.jouj.getTrucs();
         int i = 0;
-        int compteuralcool = 0, compteurgoodies = 0, compteurcle = 0, compteureau = 0;
+        int compteuralcool = 0;
+        int compteurgoodies = 0;
+        int compteurcle = 0;
+        int compteureau = 0;
         while (this.listetrucs.hasNext()) {
             Truc t = this.listetrucs.next();
             if (t.getTypeTruc() == TypeTruc.ALCOOL) { 
@@ -66,7 +75,8 @@ public class Inventory{
 
 
     
-    /** 
+    /**
+     * Méthode utilisée lorsqu'un joueur veut agir avec un objet de son inventaire 
      * @param j
      */
     public void utiliserObjet(int j){

@@ -3,7 +3,9 @@ package fr.iutfbleau.projetIHM2020FI2.ToWork;
 import javax.swing.*;
 import java.awt.*;
 
-
+/*
+* Classe qui s'occupe spécifiquement du (premier ?) panneau d'interaction
+*/
 public class ButtonPanel{
 	private MainFrame frame;
 	public ButtonPanel(MainFrame f, DongeonCreator d)
@@ -29,7 +31,7 @@ public class ButtonPanel{
 		middle.addActionListener(listen);
 
 		JLabel empty;
-
+		
 		for(int row = 0; row < 3;row++)
 		{
 			for(int col = 0; col < 3;col++)

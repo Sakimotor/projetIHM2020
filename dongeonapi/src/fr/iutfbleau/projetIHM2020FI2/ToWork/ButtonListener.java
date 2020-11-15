@@ -7,6 +7,9 @@ import javax.swing.*;
 
 import fr.iutfbleau.projetIHM2020FI2.API.*;
 
+/*
+* Classe qui gère l'interaction du joueur avec les boutons d'action
+*/
 public class ButtonListener implements ActionListener {
 	private DongeonCreator dongeon;
 

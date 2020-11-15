@@ -6,6 +6,9 @@ import javax.swing.*;
 import java.awt.*;
 import java.util.*;
 
+/*
+* Classe qui s'occupe du dessin de la minimap
+*/
 public class MapFrame extends JComponent {
     
     /**
@@ -26,6 +29,7 @@ public class MapFrame extends JComponent {
 
     
     /** 
+     * Dessin.
      * @param pinceau
      */
     @Override
@@ -130,17 +134,19 @@ public class MapFrame extends JComponent {
 
 
 /** 
+ * On met à jour la minimap selon le trajet parcouru par le joueur 
  * @param pp
  * @param paz
  */
 public void updateMap(Iterator<Piece> pp, Passage paz) {
+    //On initialise deux StringBuilders, un pour les salles parcourues, un autre pour les passages empruntés par le joueur
     this.listepieces = pp;
     StringBuilder sb = new StringBuilder("");
     StringBuilder bb = new StringBuilder("");
-    int i = 0;
     Piece p = this.listepieces.next();
     Piece p2 = p;
     Iterator<Piece> dernieres = paz.getPieces();
+    //On analyse le parcours du joueur
     while (this.listepieces.hasNext()){
        
         p2 = this.listepieces.next();
@@ -169,9 +175,9 @@ public void updateMap(Iterator<Piece> pp, Passage paz) {
                 } else bb.append("F\n");
             }
             p = p2;
-            i = i + 1;
            
     }
+    //Parfois la boucle n'allait pas jusqu'au bout donc je l'ai réitérée et ça semble fonctionner
     while (dernieres.hasNext()){
        
         p2 = dernieres.next();
@@ -206,22 +212,32 @@ public void updateMap(Iterator<Piece> pp, Passage paz) {
     this.etatpassages = bb.toString().split("\n");
     repaint();                  
 }
-
+/*
+* Décalage de la carte à gauche
+*/
 public void goLeft() {
     this.decalgauche += 5;
     repaint();
 }
 
+/*
+* Décalage de la carte à droite
+*/
 public void goRight() {
     this.decalgauche -= 5;
     repaint();
 }
-
+/*
+* Décalage de la carte en haut
+*/
 public void goUp() {
     this.decalhaut += 5;
     repaint();
 }
 
+/*
+* Décalage de la carte en bas
+*/
 public void goDown() {
     this.decalhaut -= 5;
     repaint();

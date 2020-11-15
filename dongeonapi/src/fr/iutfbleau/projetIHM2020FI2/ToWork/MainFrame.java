@@ -10,6 +10,9 @@ import java.awt.image.*;
 
 import java.util.regex.*;
 
+/*
+* Classe qui s'occupe du dessin en général
+*/
 public class MainFrame extends JFrame{
 	/**
      *
@@ -105,7 +108,8 @@ public class MainFrame extends JFrame{
     }
 
     
-    /** 
+    /**
+     * Méthode qui permet de donner aux autres classes les informations sur le panneau en haut à gauche 
      * @return JPanel
      */
     JPanel getPanelTopLeft()
@@ -114,6 +118,7 @@ public class MainFrame extends JFrame{
     }
     
     /** 
+     *  Méthode qui permet de donner aux autres classes les informations sur le panneau en haut à droite 
      * @return JPanel
      */
     JPanel getPanelTopRight()
@@ -122,6 +127,7 @@ public class MainFrame extends JFrame{
     }
     
     /** 
+     *  Méthode qui permet de donner aux autres classes les informations sur le panneau en bas à gauche 
      * @return JPanel
      */
     JPanel getPanelBottomLeft()
@@ -130,6 +136,7 @@ public class MainFrame extends JFrame{
     }
     
     /** 
+     *  Méthode qui permet de donner aux autres classes les informations sur le panneau en bas à droite
      * @return JPanel
      */
     JPanel getPanelBottomRight()
@@ -139,6 +146,7 @@ public class MainFrame extends JFrame{
 
     
     /** 
+     * Méthode qui permet d'afficher la  bonne image pour le donjon
      * @param i
      */
     public void setCartes(int i) {
@@ -147,6 +155,7 @@ public class MainFrame extends JFrame{
 
     
     /** 
+     * Méthode qui s'occupe d'afficher le "logging" sur le panneau en bas à gauche
      * @param s
      */
     public void logJeu(String s){

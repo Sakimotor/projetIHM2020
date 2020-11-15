@@ -1,6 +1,9 @@
 package fr.iutfbleau.projetIHM2020FI2.ToWork;
 
 import java.awt.event.*;
+/*
+* Classe qui gère l'interaction du joueur avec les boutons de défilement de la Minimap
+*/
 public class MapListener implements MouseListener {
 	private MapFrame map;
 	public MapListener(MapFrame m){
@@ -9,6 +12,7 @@ public class MapListener implements MouseListener {
 
     
 	/** 
+	 * Méthode qui déplace la minimap selon l'endroit où la souris a été appuyée
 	 * @param e
 	 */
 	@Override

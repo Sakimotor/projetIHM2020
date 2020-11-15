@@ -7,6 +7,9 @@ import java.util.Iterator;
 
 import javax.swing.JOptionPane;
 
+/*
+* Classe qui s'occupe du donjon et ce qui y est relatif (gestion des salles, passages, trucs, et du joueur)
+*/
 public class DongeonCreator {
     private Piece p0;
     private Piece p1;
@@ -147,6 +150,7 @@ public class DongeonCreator {
 
     
     /** 
+     * Méthode qui récupère la pièce où se trouve le joueur actuellement
      * @return Piece
      */
     public Piece getCurrentPiece()
@@ -156,7 +160,8 @@ public class DongeonCreator {
 
 
     
-    /** 
+    /**
+     * Méthode pour récupérer la fenêtre du jeu du main jusqu'à cette classe 
      * @param f
      */
     public void setMainFrame(MainFrame f) {
@@ -169,6 +174,7 @@ public class DongeonCreator {
 
     
     /** 
+     * Méthode pour transférer fenêtre active vers d'autres classes
      * @return MainFrame
      */
     public MainFrame getFrame() {
@@ -178,13 +184,18 @@ public class DongeonCreator {
 
     
     /** 
+     * Méthode qui renvoie les données de la carte vers d'autres classes
      * @return MapFrame
      */
     public MapFrame getMap() {
         return this.map;
     }
 
+    /*
+    * Méthode qui met à jour les données relatives au jeu
+    */
     public void updateView() {
+        //Mise à jour des "logs" du jeu
         StringBuilder sb = new StringBuilder();
         String logging = this.getCurrentPiece().getDescription();
         for (int i = 0; i < logging.length(); i++) {
@@ -196,6 +207,8 @@ public class DongeonCreator {
             sb.append(logging.charAt(i));
         } 
         this.frame.logJeu(sb.toString());
+
+        //Reconnaissance des passages de la pièce actuelle
         Piece p = this.getCurrentPiece();
         this.sorties = p.combienPassages();	
         this.trouvenord = p.getPassage(Direction.NORD);
@@ -203,7 +216,7 @@ public class DongeonCreator {
         this.trouveouest = p.getPassage(Direction.OUEST);
         this.trouveest = p.getPassage(Direction.EST);
 
-
+        //Affichage d'une image selon les passages présents. A faire : gestion de la rotation de la vue du joueur
         if (this.sorties == 1) {
             if (trouvenord != null) this.frame.setCartes(0);
             else if (trouvesud != null) this.frame.setCartes(7);
@@ -270,13 +283,17 @@ public class DongeonCreator {
        if (trouvesud == null) this.frame.setCartes(6);
        else this.frame.setCartes(10);
     }
+
+    //Affichage d'un message qui informe qu'il y a des objets à ramasser dans la salle actuelle
     if (this.j.getPiece().combienTrucs() == 1) JOptionPane.showMessageDialog( this.frame, 
     "La pièce dans laquelle vous vous situez\ncontient un objet !","Objets à ramasser", JOptionPane.INFORMATION_MESSAGE);
     else if (this.j.getPiece().combienTrucs() > 1) JOptionPane.showMessageDialog( this.frame, 
     "La pièce dans laquelle vous vous situez\ncontient plusieurs objets !","Objets à ramasser", JOptionPane.INFORMATION_MESSAGE);
 
 }
-    
+    /*
+    *Méthode qui gère le ramassage d'un objet par le joueur
+    */
     public void ramasserObjet() {
         Iterator<Truc> objets = this.j.getPiece().getTrucs();
         if (j.combienTrucs() > 100) JOptionPane.showMessageDialog( this.frame, 
@@ -297,7 +314,8 @@ public class DongeonCreator {
     }
  
     
-    /** 
+    /**
+     * Méthode qui renvoie à d'autres classes le Joueur actuel 
      * @return Joueur
      */
     public Joueur getJoueur() {
@@ -306,6 +324,7 @@ public class DongeonCreator {
 
     
     /** 
+     * Méthode utilisée pour changer de pièce selon le passage emprunté
      * @param p
      */
     public void setPiece(Passage p){
