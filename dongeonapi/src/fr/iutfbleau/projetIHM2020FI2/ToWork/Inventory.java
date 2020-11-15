@@ -1,14 +1,11 @@
 package fr.iutfbleau.projetIHM2020FI2.ToWork;
 
 import java.awt.Color;
-import java.awt.Dimension;
-import java.lang.ProcessBuilder.Redirect.Type;
 import java.util.Iterator;
 
 import javax.swing.*;
 
 import fr.iutfbleau.projetIHM2020FI2.API.*;
-import fr.iutfbleau.projetIHM2020FI2.MNP.*;
 
 public class Inventory{
     public MainFrame frame;
@@ -68,6 +65,10 @@ public class Inventory{
     
 
 
+    
+    /** 
+     * @param j
+     */
     public void utiliserObjet(int j){
         this.jouj = donjon.getJoueur();
         this.listetrucs = this.jouj.getTrucs();

@@ -1,8 +1,5 @@
 package fr.iutfbleau.projetIHM2020FI2.ToWork;
 
-import fr.iutfbleau.projetIHM2020FI2.API.*;
-import fr.iutfbleau.projetIHM2020FI2.MNP.*;
-
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
@@ -107,27 +104,51 @@ public class MainFrame extends JFrame{
         ButtonPanel buttons = new ButtonPanel(this,dongeon);
     }
 
+    
+    /** 
+     * @return JPanel
+     */
     JPanel getPanelTopLeft()
     {
     	return this.panel1;
     }
+    
+    /** 
+     * @return JPanel
+     */
     JPanel getPanelTopRight()
     {
     	return this.panel2;
     }
+    
+    /** 
+     * @return JPanel
+     */
     JPanel getPanelBottomLeft()
     {
     	return this.panel3;
     }
+    
+    /** 
+     * @return JPanel
+     */
     JPanel getPanelBottomRight()
     {
     	return this.panel4;
     }
 
+    
+    /** 
+     * @param i
+     */
     public void setCartes(int i) {
        cartes.show(this.panel1, Integer.toString(i));
     }
 
+    
+    /** 
+     * @param s
+     */
     public void logJeu(String s){
         Pattern sautligne = Pattern.compile("<br>");
         Matcher chercheligne = sautligne.matcher(this.logField.getText());

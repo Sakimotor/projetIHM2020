@@ -3,7 +3,6 @@ package fr.iutfbleau.projetIHM2020FI2.ToWork;
 import java.awt.event.*;
 import javax.swing.*;
 
-import fr.iutfbleau.projetIHM2020FI2.API.Joueur;
 
 public class InventoryListener implements MouseListener {
     private Inventory invent;
@@ -11,6 +10,10 @@ public class InventoryListener implements MouseListener {
         this.invent = inventory;
     }
 
+    
+    /** 
+     * @param e
+     */
     @Override
     public void mouseClicked(MouseEvent e) {
        for (int i = 0; i < 4; i++) {
@@ -22,24 +25,40 @@ public class InventoryListener implements MouseListener {
 
     }
 
+    
+    /** 
+     * @param e
+     */
     @Override
     public void mousePressed(MouseEvent e) {
         // TODO Auto-generated method stub
 
     }
 
+    
+    /** 
+     * @param e
+     */
     @Override
     public void mouseReleased(MouseEvent e) {
         // TODO Auto-generated method stub
 
     }
 
+    
+    /** 
+     * @param e
+     */
     @Override
     public void mouseEntered(MouseEvent e) {
         // TODO Auto-generated method stub
 
     }
 
+    
+    /** 
+     * @param e
+     */
     @Override
     public void mouseExited(MouseEvent e) {
         // TODO Auto-generated method stub

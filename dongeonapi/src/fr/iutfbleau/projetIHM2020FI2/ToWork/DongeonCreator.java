@@ -4,7 +4,6 @@ import fr.iutfbleau.projetIHM2020FI2.API.*;
 import fr.iutfbleau.projetIHM2020FI2.MNP.*;
 
 import java.util.Iterator;
-import java.util.regex.*;
 
 import javax.swing.JOptionPane;
 
@@ -38,7 +37,6 @@ public class DongeonCreator {
     private Passage p8p9;
     
     private Joueur j;
-    private ContientTrucs conteneur;
     private MainFrame frame;
     private MapFrame map;
 
@@ -147,12 +145,20 @@ public class DongeonCreator {
         this.map = new MapFrame(null);
     }
 
+    
+    /** 
+     * @return Piece
+     */
     public Piece getCurrentPiece()
     {
         return this.j.getPiece();
     }
 
 
+    
+    /** 
+     * @param f
+     */
     public void setMainFrame(MainFrame f) {
         this.frame = f;
         this.inv = new Inventory(this.frame, this);
@@ -161,11 +167,19 @@ public class DongeonCreator {
 
     }
 
+    
+    /** 
+     * @return MainFrame
+     */
     public MainFrame getFrame() {
         return this.frame;
         
     }
 
+    
+    /** 
+     * @return MapFrame
+     */
     public MapFrame getMap() {
         return this.map;
     }
@@ -282,10 +296,18 @@ public class DongeonCreator {
 
     }
  
+    
+    /** 
+     * @return Joueur
+     */
     public Joueur getJoueur() {
         return this.j;
     }
 
+    
+    /** 
+     * @param p
+     */
     public void setPiece(Passage p){
         this.j.setPiece(p.getAutrePiece(j.getPiece()));
         updateView();

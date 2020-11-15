@@ -4,11 +4,14 @@ import fr.iutfbleau.projetIHM2020FI2.API.*;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.*;
 import java.util.*;
 
 public class MapFrame extends JComponent {
     
+    /**
+     *
+     */
+    private static final long serialVersionUID = 1L;
     private Iterator<Piece> listepieces;
     private int posX, posY, longueur, hauteur, departX, departY, decalgauche, decalhaut;
     private String[] listesalles, etatpassages;
@@ -21,6 +24,10 @@ public class MapFrame extends JComponent {
 
     }
 
+    
+    /** 
+     * @param pinceau
+     */
     @Override
 	protected void paintComponent( Graphics pinceau) {
         //On désigne des variables relatives à la taille de l'écran
@@ -121,6 +128,11 @@ public class MapFrame extends JComponent {
     this.addMouseListener(listen);
 }
 
+
+/** 
+ * @param pp
+ * @param paz
+ */
 public void updateMap(Iterator<Piece> pp, Passage paz) {
     this.listepieces = pp;
     StringBuilder sb = new StringBuilder("");
