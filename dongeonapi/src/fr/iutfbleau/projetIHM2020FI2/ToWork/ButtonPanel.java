@@ -14,8 +14,8 @@ public class ButtonPanel{
 
 		JPanel buttonPanel = frame.getPanelBottomRight();
 		GridLayout gl = new GridLayout(3,3);
-		gl.setHgap(5); // 5 pixels d'espace entre les colonnes (H comme Horizontal)
-        gl.setVgap(5); // 5 pixels d'espace entre les lignes (V comme Vertical)
+		gl.setHgap(10); // 10 pixels d'espace entre les colonnes (H comme Horizontal)
+        gl.setVgap(10); // 10 pixels d'espace entre les lignes (V comme Vertical)
 		buttonPanel.setLayout(gl);
 		//Mise en place des boutons d'interaction
 		JButton map = new JButton("MAP");
