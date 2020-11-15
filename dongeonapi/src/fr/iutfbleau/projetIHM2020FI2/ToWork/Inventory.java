@@ -4,6 +4,7 @@ import java.awt.Color;
 import java.util.Iterator;
 
 import javax.swing.*;
+import java.awt.*;
 
 import fr.iutfbleau.projetIHM2020FI2.API.*;
 
@@ -14,6 +15,9 @@ public class Inventory{
     private MainFrame frame;
     private JLabel[] items;
     private JPanel panel;
+    private JButton save;
+    private JButton load;
+    private JButton map;
     private Iterator<Truc> listetrucs;
     private DongeonCreator donjon;
     private Joueur jouj;
@@ -31,6 +35,26 @@ public class Inventory{
             this.panel.add(items[i]);
             this.items[i].addMouseListener(new InventoryListener(this));
         }
+        this.panel.add(Box.createHorizontalStrut(50));
+        this.save = new JButton("Sauvegarder La Partie");
+        this.save.setFocusPainted(false);
+        this.save.setBackground(new Color(230, 227, 255));
+		this.save.setForeground(Color.BLACK);
+        this.panel.add(this.save);
+        this.load = new JButton("Charger La Partie");
+        this.load.setFocusPainted(false);
+        this.load.setBackground(new Color(230, 227, 255));
+		this.load.setForeground(Color.BLACK);
+        this.panel.add(this.load);
+        this.map = new JButton("Afficher la Carte");
+        this.map.setFocusPainted(false);
+        this.map.setBackground(new Color(230, 227, 255));
+		this.map.setForeground(Color.BLACK);
+        this.panel.add(this.map);
+
+        this.save.addActionListener(new ButtonListener(this.donjon));
+        this.load.addActionListener(new ButtonListener(this.donjon));
+        this.map.addActionListener(new ButtonListener(this.donjon));
     }
 
     /*

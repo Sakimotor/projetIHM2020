@@ -74,7 +74,7 @@ public class ButtonListener implements ActionListener {
 				this.dongeon.ramasserObjet();
 			break;
 
-			case "MAP":
+			case "Afficher la Carte":
 			MapFrame map = this.dongeon.getMap();
 			JDialog  fenetre = new JDialog(this.dongeon.getFrame(), "Map", Dialog.ModalityType.DOCUMENT_MODAL);
 			fenetre.setLocation(200, 300);
@@ -82,6 +82,15 @@ public class ButtonListener implements ActionListener {
 			fenetre.setSize(1000, 600);
 			fenetre.setResizable(false);
 			fenetre.setVisible(true);
+			break;
+			case "Sauvegarder La Partie":
+			JOptionPane.showMessageDialog( this.dongeon.getFrame(),
+			"Cette fonction n'a pas encore été developpée !","A faire", JOptionPane.ERROR_MESSAGE);
+			break;
+			case "Charger La Partie":
+			JOptionPane.showMessageDialog( this.dongeon.getFrame(),
+			"Cette fonction n'a pas encore été developpée !","A faire", JOptionPane.ERROR_MESSAGE);
+			break;
 		}
 	}
 

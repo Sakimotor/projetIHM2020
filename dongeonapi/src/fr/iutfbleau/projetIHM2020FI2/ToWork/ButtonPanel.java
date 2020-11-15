@@ -14,19 +14,33 @@ public class ButtonPanel{
 
 		JPanel buttonPanel = frame.getPanelBottomRight();
 		GridLayout gl = new GridLayout(3,3);
-		gl.setHgap(10); // 10 pixels d'espace entre les colonnes (H comme Horizontal)
-        gl.setVgap(10); // 10 pixels d'espace entre les lignes (V comme Vertical)
+		gl.setHgap(5); // 5 pixels d'espace entre les colonnes (H comme Horizontal)
+        gl.setVgap(5); // 5 pixels d'espace entre les lignes (V comme Vertical)
 		buttonPanel.setLayout(gl);
 		//Mise en place des boutons d'interaction
-		JButton map = new JButton("MAP");
 		JButton up = new JButton("Haut");
+		up.setFocusPainted(false);
+		up.setBackground(Color.BLACK);
+		up.setForeground(Color.WHITE);
 		JButton down = new JButton("Bas");
+		down.setFocusPainted(false);
+		down.setBackground(Color.BLACK);
+		down.setForeground(Color.WHITE);
 		JButton left = new JButton("Gauche");
+		left.setFocusPainted(false);
+		left.setBackground(Color.BLACK);
+		left.setForeground(Color.WHITE);
 		JButton right = new JButton("Droite");
+		right.setFocusPainted(false);
+		right.setBackground(Color.BLACK);
+		right.setForeground(Color.WHITE);
 		JButton middle = new JButton("Ramasser");
+		middle.setFocusPainted(false);
+		middle.setBackground(Color.BLACK);
+		middle.setForeground(Color.WHITE);
+		
 
 		ButtonListener listen = new ButtonListener(d);
-		map.addActionListener(listen);
 		up.addActionListener(listen);
 		down.addActionListener(listen);
 		left.addActionListener(listen);
@@ -40,10 +54,7 @@ public class ButtonPanel{
 			for(int col = 0; col < 3;col++)
 			{
 				empty = new JLabel("");
-				if(row == 0 && col == 0){
-					buttonPanel.add(map);
-				}
-				else if(row == 0 && col == 1)
+				if(row == 0 && col == 1)
 				{
 					buttonPanel.add(up);
 				}else if (row == 1 && col == 0)
