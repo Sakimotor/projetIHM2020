@@ -24,7 +24,7 @@ API = src/fr/iutfbleau/projetIHM2020FI2/API/
 
 PROJECT = src/fr/iutfbleau/projetIHM2020FI2/ToWork/
 
-JFLAGS = -encoding UTF8 -d build -classpath build -sourcepath "src"
+JFLAGS = -encoding UTF8 -d build -classpath "build:mariadb/mariadb-client.jar" -sourcepath "src"
 
 # CHAPITRE 3 : DEPENDANCES (REGLES IMPLICITES)
 
@@ -56,7 +56,7 @@ clean :
 	-rm -f $(BUILD)*.class
 
 run:
-	java -classpath build fr.iutfbleau.projetIHM2020FI2.ToWork.MainAll
+	java -classpath "build:mariadb/mariadb-client.jar" fr.iutfbleau.projetIHM2020FI2.ToWork.MainAll
 
 #CHAPITRE 6 : BUTS FACTICES
 
