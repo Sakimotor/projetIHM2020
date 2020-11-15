@@ -7,7 +7,11 @@ import java.awt.*;
 import java.lang.Integer;
 
 public class ConnectionTest {
-    public static void main(String[] args) {
+    
+	/** 
+	 * @param args
+	 */
+	public static void main(String[] args) {
 		try
 		{
 			Class.forName("org.mariadb.jdbc.Driver");

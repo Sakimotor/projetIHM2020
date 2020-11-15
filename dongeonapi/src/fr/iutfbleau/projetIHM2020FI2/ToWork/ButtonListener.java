@@ -15,6 +15,10 @@ public class ButtonListener implements ActionListener {
 		this.dongeon = d;
 	}
 
+	
+	/** 
+	 * @param e
+	 */
 	public void actionPerformed(ActionEvent e) {
 		String nom = e.getActionCommand();
 		Passage p = dongeon.getCurrentPiece().getPassage(Direction.NORD);

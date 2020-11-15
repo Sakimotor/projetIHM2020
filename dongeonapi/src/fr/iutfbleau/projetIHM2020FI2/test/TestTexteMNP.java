@@ -3,6 +3,10 @@ import fr.iutfbleau.projetIHM2020FI2.API.*;
 import fr.iutfbleau.projetIHM2020FI2.MNP.*;
 public class TestTexteMNP{
 	
+	
+	/** 
+	 * @param args
+	 */
 	public static void main(String[] args) {
 		// morceaux de modèle
 		

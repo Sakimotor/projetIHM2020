@@ -7,7 +7,11 @@ public class MapListener implements MouseListener {
 		this.map = m;
 	}
 
-    @Override
+    
+	/** 
+	 * @param e
+	 */
+	@Override
 	public void mouseClicked (MouseEvent e) {
 		int posX = e.getX();
 		int posY = e.getY();

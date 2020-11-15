@@ -65,7 +65,11 @@ public class PassageNP implements Passage {
     	return (this.pieces.contains(p));
     }
 
-    @Override
+    
+	/** 
+	 * @return EtatPassage
+	 */
+	@Override
     public EtatPassage getEtatPassage(){
     	return this.e;
     }
