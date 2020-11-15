@@ -64,7 +64,8 @@ public class DongeonCreator {
 
         // portes de la salle p0
         usinePassagePiece.newPassage(Direction.OUEST, p0, Direction.EST, p1);
-        usinePassagePiece.newPassage(Direction.NORD, p0, Direction.SUD, p2);
+        Passage p0p2 = usinePassagePiece.newPassage(Direction.NORD, p0, Direction.SUD, p2);
+        p0p2.setEtatPassage(EtatPassage.LOCKED);
         usinePassagePiece.newPassage(Direction.EST, p0, Direction.OUEST, p3);
 
         // Portes de la salle p1
@@ -197,7 +198,7 @@ public class DongeonCreator {
 
         // Affichage d'une image selon les passages présents. A faire : gestion de la
         // rotation de la vue du joueur
-        if (this.direcRotation  == 0) {
+        if (this.direcRotation == 0) {
             if (this.sorties == 1) {
                 if (trouvenord != null)
                     this.frame.setCartes(0);
@@ -252,203 +253,200 @@ public class DongeonCreator {
                 }
             }
 
-         else {
-            if (trouvesud == null)
-                this.frame.setCartes(6);
-            else
-                this.frame.setCartes(10);
-        }
-
-    }
-    else if (this.direcRotation == 1) {
-        if (this.sorties == 1) {
-            if (trouveest != null)
-                this.frame.setCartes(0);
-            else if (trouveouest != null)
-                this.frame.setCartes(7);
-            else if (trouvenord != null)
-                this.frame.setCartes(2);
-            else if (trouvesud != null)
-                this.frame.setCartes(1);
-
-        } else if (this.sorties == 2) {
-            if (trouveest != null) {
-                if (trouvenord != null) {
-                    if (trouvesud != null) {
-                        this.frame.setCartes(6);
-                    } else {
-                        this.frame.setCartes(4);
-                    }
-
-                } else {
-                    this.frame.setCartes(3);
-                }
-            } else {
-                if (trouveouest == null) {
-                    if (trouvenord != null) {
-                        if (trouvesud != null) {
-                            this.frame.setCartes(5);
-                        } else {
-                            this.frame.setCartes(2);
-                        }
-                    } else {
-                        if (trouvesud != null)
-                            this.frame.setCartes(1);
-                        else
-                            this.frame.setCartes(7);
-                    }
-                } else {
-                    if (trouvenord != null) {
-                        if (trouvesud != null) {
-                            this.frame.setCartes(10);
-                        } else {
-                            this.frame.setCartes(9);
-                        }
-                    } else {
-                        if (trouvesud != null)
-                            this.frame.setCartes(8);
-                        else
-                            this.frame.setCartes(7);
-                    }
-
-                }
+            else {
+                if (trouvesud == null)
+                    this.frame.setCartes(6);
+                else
+                    this.frame.setCartes(10);
             }
-        }
 
-     else {
-        if (trouveouest == null)
-            this.frame.setCartes(6);
-        else
-            this.frame.setCartes(12);
-    }
-    }
-    else if (this.direcRotation == 2) {
-        if (this.sorties == 1) {
-            if (trouvesud != null)
-                this.frame.setCartes(0);
-            else if (trouvenord != null)
-                this.frame.setCartes(7);
-            else if (trouveest != null)
-                this.frame.setCartes(2);
-            else if (trouveouest != null)
-                this.frame.setCartes(1);
+        } else if (this.direcRotation == 1) {
+            if (this.sorties == 1) {
+                if (trouveest != null)
+                    this.frame.setCartes(0);
+                else if (trouveouest != null)
+                    this.frame.setCartes(7);
+                else if (trouvenord != null)
+                    this.frame.setCartes(2);
+                else if (trouvesud != null)
+                    this.frame.setCartes(1);
 
-        } else if (this.sorties == 2) {
-            if (trouvesud != null) {
+            } else if (this.sorties == 2) {
                 if (trouveest != null) {
-                    if (trouveouest != null) {
-                        this.frame.setCartes(6);
-                    } else {
-                        this.frame.setCartes(4);
-                    }
-
-                } else {
-                    this.frame.setCartes(3);
-                }
-            } else {
-                if (trouvenord == null) {
-                    if (trouveest != null) {
-                        if (trouveouest != null) {
-                            this.frame.setCartes(5);
-                        } else {
-                            this.frame.setCartes(2);
-                        }
-                    } else {
-                        if (trouveouest != null)
-                            this.frame.setCartes(1);
-                        else
-                            this.frame.setCartes(7);
-                    }
-                } else {
-                    if (trouveest != null) {
-                        if (trouveouest != null) {
-                            this.frame.setCartes(10);
-                        } else {
-                            this.frame.setCartes(9);
-                        }
-                    } else {
-                        if (trouveouest != null)
-                            this.frame.setCartes(8);
-                        else
-                            this.frame.setCartes(7);
-                    }
-
-                }
-            }
-        }
-
-     else {
-        if (trouvenord == null)
-            this.frame.setCartes(6);
-        else
-            this.frame.setCartes(10);
-    }
-
-    }
-    else {
-        if (this.sorties == 1) {
-            if (trouveouest != null)
-                this.frame.setCartes(0);
-            else if (trouveest != null)
-                this.frame.setCartes(7);
-            else if (trouvesud != null)
-                this.frame.setCartes(2);
-            else if (trouvenord != null)
-                this.frame.setCartes(1);
-
-        } else if (this.sorties == 2) {
-            if (trouveouest != null) {
-                if (trouvesud != null) {
                     if (trouvenord != null) {
-                        this.frame.setCartes(6);
-                    } else {
-                        this.frame.setCartes(4);
-                    }
-
-                } else {
-                    this.frame.setCartes(3);
-                }
-            } else {
-                if (trouveest == null) {
-                    if (trouvesud != null) {
-                        if (trouvenord != null) {
-                            this.frame.setCartes(5);
+                        if (trouvesud != null) {
+                            this.frame.setCartes(6);
                         } else {
-                            this.frame.setCartes(2);
+                            this.frame.setCartes(4);
                         }
+
                     } else {
-                        if (trouvenord != null)
-                            this.frame.setCartes(1);
-                        else
-                            this.frame.setCartes(7);
+                        this.frame.setCartes(3);
                     }
                 } else {
-                    if (trouvesud != null) {
+                    if (trouveouest == null) {
                         if (trouvenord != null) {
-                            this.frame.setCartes(10);
+                            if (trouvesud != null) {
+                                this.frame.setCartes(5);
+                            } else {
+                                this.frame.setCartes(2);
+                            }
                         } else {
-                            this.frame.setCartes(9);
+                            if (trouvesud != null)
+                                this.frame.setCartes(1);
+                            else
+                                this.frame.setCartes(7);
                         }
                     } else {
-                        if (trouvenord != null)
-                            this.frame.setCartes(8);
-                        else
-                            this.frame.setCartes(7);
-                    }
+                        if (trouvenord != null) {
+                            if (trouvesud != null) {
+                                this.frame.setCartes(10);
+                            } else {
+                                this.frame.setCartes(9);
+                            }
+                        } else {
+                            if (trouvesud != null)
+                                this.frame.setCartes(8);
+                            else
+                                this.frame.setCartes(7);
+                        }
 
+                    }
                 }
             }
+
+            else {
+                if (trouveouest == null)
+                    this.frame.setCartes(6);
+                else
+                    this.frame.setCartes(12);
+            }
+        } else if (this.direcRotation == 2) {
+            if (this.sorties == 1) {
+                if (trouvesud != null)
+                    this.frame.setCartes(0);
+                else if (trouvenord != null)
+                    this.frame.setCartes(7);
+                else if (trouveest != null)
+                    this.frame.setCartes(2);
+                else if (trouveouest != null)
+                    this.frame.setCartes(1);
+
+            } else if (this.sorties == 2) {
+                if (trouvesud != null) {
+                    if (trouveest != null) {
+                        if (trouveouest != null) {
+                            this.frame.setCartes(6);
+                        } else {
+                            this.frame.setCartes(4);
+                        }
+
+                    } else {
+                        this.frame.setCartes(3);
+                    }
+                } else {
+                    if (trouvenord == null) {
+                        if (trouveest != null) {
+                            if (trouveouest != null) {
+                                this.frame.setCartes(5);
+                            } else {
+                                this.frame.setCartes(2);
+                            }
+                        } else {
+                            if (trouveouest != null)
+                                this.frame.setCartes(1);
+                            else
+                                this.frame.setCartes(7);
+                        }
+                    } else {
+                        if (trouveest != null) {
+                            if (trouveouest != null) {
+                                this.frame.setCartes(10);
+                            } else {
+                                this.frame.setCartes(9);
+                            }
+                        } else {
+                            if (trouveouest != null)
+                                this.frame.setCartes(8);
+                            else
+                                this.frame.setCartes(7);
+                        }
+
+                    }
+                }
+            }
+
+            else {
+                if (trouvenord == null)
+                    this.frame.setCartes(6);
+                else
+                    this.frame.setCartes(10);
+            }
+
+        } else {
+            if (this.sorties == 1) {
+                if (trouveouest != null)
+                    this.frame.setCartes(0);
+                else if (trouveest != null)
+                    this.frame.setCartes(7);
+                else if (trouvesud != null)
+                    this.frame.setCartes(2);
+                else if (trouvenord != null)
+                    this.frame.setCartes(1);
+
+            } else if (this.sorties == 2) {
+                if (trouveouest != null) {
+                    if (trouvesud != null) {
+                        if (trouvenord != null) {
+                            this.frame.setCartes(6);
+                        } else {
+                            this.frame.setCartes(4);
+                        }
+
+                    } else {
+                        this.frame.setCartes(3);
+                    }
+                } else {
+                    if (trouveest == null) {
+                        if (trouvesud != null) {
+                            if (trouvenord != null) {
+                                this.frame.setCartes(5);
+                            } else {
+                                this.frame.setCartes(2);
+                            }
+                        } else {
+                            if (trouvenord != null)
+                                this.frame.setCartes(1);
+                            else
+                                this.frame.setCartes(7);
+                        }
+                    } else {
+                        if (trouvesud != null) {
+                            if (trouvenord != null) {
+                                this.frame.setCartes(10);
+                            } else {
+                                this.frame.setCartes(9);
+                            }
+                        } else {
+                            if (trouvenord != null)
+                                this.frame.setCartes(8);
+                            else
+                                this.frame.setCartes(7);
+                        }
+
+                    }
+                }
+            }
+
+            else {
+                if (trouveest == null)
+                    this.frame.setCartes(6);
+                else
+                    this.frame.setCartes(13);
+            }
+
         }
-
-     else {
-        if (trouveest == null)
-            this.frame.setCartes(6);
-        else
-            this.frame.setCartes(13);
     }
-
-    }
-}
 
     /*
      * Méthode qui gère le ramassage d'un objet par le joueur
@@ -475,25 +473,40 @@ public class DongeonCreator {
 
     }
 
-    public void jeter(int i) {
+    /**
+     * Méthode servant à jeter un objet de l'inventaire
+     * 
+     * @param i
+     */
+    public void jeter(int i, Passage p) {
         Iterator<Truc> objets = this.j.getTrucs();
         if (i > -1) {
-        boolean tej = false;
-        while (objets.hasNext() && !tej) {
-            Truc t = objets.next();
-            if ((i == 0 && t.getTypeTruc() == TypeTruc.ALCOOL) 
-            || (i == 1 && t.getTypeTruc() == TypeTruc.GOODIES) 
-            || (i == 2 && t.getTypeTruc() == TypeTruc.CLE)
-            || (i == 3 && t.getTypeTruc() == TypeTruc.EAU) ) {
-                tej = true;
-                this.j.removeTruc(t);
-                this.j.getPiece().addTruc(t);
-                updateView();
-                this.inv.setup();
+            boolean tej = false;
+            while (objets.hasNext() && !tej) {
+                Truc t = objets.next();
+                if ((i == 0 && t.getTypeTruc() == TypeTruc.ALCOOL) || (i == 1 && t.getTypeTruc() == TypeTruc.GOODIES)
+                        || (i == 3 && t.getTypeTruc() == TypeTruc.EAU)) {
+                    tej = true;
+                    this.j.removeTruc(t);
+                    this.j.getPiece().addTruc(t);
+                    updateView();
+                    this.inv.setup();
+
+                } else if (i == 2 && t.getTypeTruc() == TypeTruc.CLE) {
+                    tej = true;
+                    this.getFrame().logJeu("Le joueur ouvre le passage.");
+                    p.setEtatPassage(EtatPassage.OPEN);
+                    this.j.removeTruc(t);
+                    updateView();
+                    this.inv.setup();
+                }
             }
+            if (!tej)
+                JOptionPane.showMessageDialog(this.getFrame(), "Vous ne possédez pas d'objet de ce type !", "Erreur",
+                        JOptionPane.ERROR_MESSAGE);
+
         }
     }
-}
 
     /**
      * Méthode qui renvoie à d'autres classes le Joueur actuel
@@ -504,12 +517,15 @@ public class DongeonCreator {
         return this.j;
     }
 
+    /**
+     * @return Direction
+     */
     public Direction getDirection() {
-        if (this.direcRotation  == 0)
+        if (this.direcRotation == 0)
             return Direction.NORD;
-        else if (this.direcRotation  == 1)
+        else if (this.direcRotation == 1)
             return Direction.EST;
-        else if (this.direcRotation  == 2)
+        else if (this.direcRotation == 2)
             return Direction.SUD;
         else
             return Direction.OUEST;
