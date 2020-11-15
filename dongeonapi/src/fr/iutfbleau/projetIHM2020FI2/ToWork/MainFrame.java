@@ -1,7 +1,6 @@
 package fr.iutfbleau.projetIHM2020FI2.ToWork;
 
 import javax.swing.*;
-import javax.swing.border.EmptyBorder;
 import java.awt.*;
 import java.io.*;
 import javax.imageio.*;
@@ -104,7 +103,7 @@ public class MainFrame extends JFrame{
         //Mise en place du CardLayout en haut à gauche
 
         
-        ButtonPanel buttons = new ButtonPanel(this,dongeon);
+        new ButtonPanel(this,dongeon);
     }
 
     
