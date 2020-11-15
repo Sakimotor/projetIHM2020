@@ -3,6 +3,7 @@ package fr.iutfbleau.projetIHM2020FI2.ToWork;
 import fr.iutfbleau.projetIHM2020FI2.API.*;
 import fr.iutfbleau.projetIHM2020FI2.MNP.*;
 
+import java.lang.ProcessBuilder.Redirect.Type;
 import java.util.Iterator;
 
 import javax.swing.JOptionPane;
@@ -473,6 +474,26 @@ public class DongeonCreator {
         }
 
     }
+
+    public void jeter(int i) {
+        Iterator<Truc> objets = this.j.getTrucs();
+        if (i > -1) {
+        boolean tej = false;
+        while (objets.hasNext() && !tej) {
+            Truc t = objets.next();
+            if ((i == 0 && t.getTypeTruc() == TypeTruc.ALCOOL) 
+            || (i == 1 && t.getTypeTruc() == TypeTruc.GOODIES) 
+            || (i == 2 && t.getTypeTruc() == TypeTruc.CLE)
+            || (i == 3 && t.getTypeTruc() == TypeTruc.EAU) ) {
+                tej = true;
+                this.j.removeTruc(t);
+                this.j.getPiece().addTruc(t);
+                updateView();
+                this.inv.setup();
+            }
+        }
+    }
+}
 
     /**
      * Méthode qui renvoie à d'autres classes le Joueur actuel

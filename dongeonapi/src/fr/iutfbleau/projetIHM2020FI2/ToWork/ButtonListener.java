@@ -72,6 +72,12 @@ public class ButtonListener implements ActionListener {
 			JOptionPane.showMessageDialog( this.dongeon.getFrame(),
 			"Cette fonction n'a pas encore été developpée !","A faire", JOptionPane.ERROR_MESSAGE);
 			break;
+			case "Relâcher un objet":
+			String[] choix = {"Alcool","Goodies", "Clé", "Eau"};
+    		int reponse = JOptionPane.showOptionDialog(this.dongeon.getFrame(),"Quel objet voulez-vous jeter ?",
+    "Déposer objet",JOptionPane.CLOSED_OPTION,JOptionPane.QUESTION_MESSAGE,null,
+	choix,choix[0]);
+	this.dongeon.jeter(reponse);
 		}
 	}
 

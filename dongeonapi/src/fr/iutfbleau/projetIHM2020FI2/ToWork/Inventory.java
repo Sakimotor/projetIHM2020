@@ -18,6 +18,7 @@ public class Inventory{
     private JButton save;
     private JButton load;
     private JButton map;
+    private JButton drop;
     private JLabel cardinal;
     private Iterator<Truc> listetrucs;
     private DongeonCreator donjon;
@@ -54,10 +55,16 @@ public class Inventory{
         this.map.setBackground(new Color(230, 227, 255));
 		this.map.setForeground(Color.BLACK);
         this.panel.add(this.map);
+        this.drop = new JButton("Relâcher un objet");
+        this.drop.setFocusPainted(false);
+        this.drop.setBackground(new Color(230, 227, 255));
+		this.drop.setForeground(Color.BLACK);
+        this.panel.add(this.drop);
 
         this.save.addActionListener(new ButtonListener(this.donjon));
         this.load.addActionListener(new ButtonListener(this.donjon));
         this.map.addActionListener(new ButtonListener(this.donjon));
+        this.drop.addActionListener(new ButtonListener(this.donjon));
 
 
         this.cardinal = new JLabel("Direction : NORD");
