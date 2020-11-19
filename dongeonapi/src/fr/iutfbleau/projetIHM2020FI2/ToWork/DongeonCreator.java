@@ -194,7 +194,6 @@ public class DongeonCreator {
         trouvesud = p.getPassage(Direction.SUD);
         trouveouest = p.getPassage(Direction.OUEST);
         trouveest = p.getPassage(Direction.EST);
-        System.out.println(this.direcRotation);
 
         // Affichage d'une image selon les passages présents. A faire : gestion de la
         // rotation de la vue du joueur
@@ -550,6 +549,7 @@ public class DongeonCreator {
 
     public void retourner() {
         this.direcRotation = this.direcRotation + 2;
+        this.direcRotation = this.direcRotation%4;
         updateView();
         this.inv.changerDirection();
     }

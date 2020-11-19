@@ -134,23 +134,19 @@ public class Inventory{
         while (this.listetrucs.hasNext() && !used) {
         Truc t = this.listetrucs.next();
         if (j == 0 && t.getTypeTruc() == TypeTruc.ALCOOL) { this.jouj.agir(t);
-        System.out.println("Action: alcool");
         used = true; 
         }
         else if (j == 1 && t.getTypeTruc() == TypeTruc.GOODIES) { 
-            System.out.println("Action: goodies");
             JOptionPane.showMessageDialog( this.frame, 
         "Les goodies sont inutilisables et ne servent qu'à\nla collection !","Erreur utilisation de goodie", JOptionPane.ERROR_MESSAGE); 
             used = true; 
             }
         else if (j == 2 && t.getTypeTruc() == TypeTruc.CLE) {
-            System.out.println("Action: clé");
             JOptionPane.showMessageDialog( this.frame, 
         "Les clés sont utilisées automatiquement pour ouvrir\nun passage verrouillé !","Erreur utilisation de clé", JOptionPane.ERROR_MESSAGE); 
             used = true; 
             }
         else if (j == 3 && t.getTypeTruc() == TypeTruc.EAU) { this.jouj.agir(t);
-            System.out.println("Action: eau"); 
             used = true; 
             }
         }
