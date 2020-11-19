@@ -301,7 +301,7 @@ public class DongeonCreator {
                             if (trouvesud != null) {
                                 this.frame.setCartes(10);
                             } else {
-                                this.frame.setCartes(9);
+                                this.frame.setCartes(8);
                             }
                         } else {
                             if (trouvesud != null)
@@ -318,7 +318,7 @@ public class DongeonCreator {
                 if (trouveouest == null)
                     this.frame.setCartes(6);
                 else
-                    this.frame.setCartes(12);
+                    this.frame.setCartes(13);
             }
         } else if (this.direcRotation == 2) {
             if (this.sorties == 1) {
@@ -441,7 +441,7 @@ public class DongeonCreator {
                 if (trouveest == null)
                     this.frame.setCartes(6);
                 else
-                    this.frame.setCartes(13);
+                    this.frame.setCartes(12);
             }
 
         }
