@@ -24,10 +24,10 @@ public class ConnectionTest {
   			"jdbc:mariadb://dwarves.iut-fbleau.fr/costasan",
   			"costasan", "DJdcDS21");
 
-  			// PreparedStatement pst = cnx.prepareStatement("Select Compétiteur ,sum(Points)"+
-  			// 											" FROM Vote Group by Compétiteur"+
-  			// 											" Order by sum(Points) DESC;");
-			// ResultSet rs = pst.executeQuery();
+  			PreparedStatement pst = cnx.prepareStatement("Select Compétiteur ,sum(Points)"+
+  														" FROM Vote Group by Compétiteur"+
+  														" Order by sum(Points) DESC;");
+			ResultSet rs = pst.executeQuery();
 
 			
             cnx.close();
