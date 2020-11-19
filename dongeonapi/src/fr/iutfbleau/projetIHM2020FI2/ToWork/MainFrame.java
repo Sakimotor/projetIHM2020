@@ -5,6 +5,7 @@ import java.awt.*;
 import java.io.*;
 import javax.imageio.*;
 import java.awt.image.*;
+import java.util.Arrays; 
 
 
 import java.util.regex.*;
@@ -55,8 +56,10 @@ public class MainFrame extends JFrame{
             }  
 
         }
+        Arrays.sort(images);
         for (int i = 0; i < images.length; i++) {
             if (images[i] != null) {
+                System.out.println("Image n°" + i + ": " + directory + images[i]);
                 BufferedImage imagent = null;
                 try {
                     imagent = ImageIO.read(new File(directory + images[i]));
