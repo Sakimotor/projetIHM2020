@@ -135,9 +135,7 @@ public class Inventory {
         while (this.listetrucs.hasNext() && !used) {
             Truc t = this.listetrucs.next();
             String desc = t.getDescription();
-            System.out.println(desc);
             if (desc != null && desc.equals(obj)) {
-                System.out.println(desc + "success");
                 this.jouj.agir(t);
                 used = true;
             }
@@ -146,6 +144,8 @@ public class Inventory {
     }
 
     public void jeterObjet(String obj) {
+        this.jouj = donjon.getJoueur();
+        this.listetrucs = this.jouj.getTrucs();
         boolean tej = false;
         while (this.listetrucs.hasNext() && !tej) {
             Truc t = this.listetrucs.next();

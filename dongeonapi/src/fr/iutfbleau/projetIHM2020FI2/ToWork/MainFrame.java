@@ -149,7 +149,6 @@ public class MainFrame extends JFrame{
      */
     public void setCartes(int i) {
        cartes.show(this.panel1, Integer.toString(i));
-       System.out.println(i);
     }
 
     

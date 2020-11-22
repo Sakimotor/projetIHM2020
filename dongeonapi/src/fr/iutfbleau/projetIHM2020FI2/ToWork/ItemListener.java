@@ -20,8 +20,10 @@ public class ItemListener implements MouseListener {
     @Override
     public void mouseClicked(MouseEvent e) {
         String obj = ((JLabel) e.getSource()).getName();
-        if (JOptionPane.showConfirmDialog(this.invent.getFrame(), "Voulez-vous utiliser " + obj + "?", "Utiliser objet ?", JOptionPane.OK_CANCEL_OPTION) != JOptionPane.OK_OPTION) {
-            if (JOptionPane.showConfirmDialog(this.invent.getFrame(), "Voulez-vous jeter " + obj + "?", "Jeter objet ?", JOptionPane.OK_CANCEL_OPTION) == JOptionPane.OK_OPTION) {
+        String option[]={ "Utiliser", "Jeter"};
+        int valeur = JOptionPane.showOptionDialog(this.invent.getFrame(), "Voulez-vous utiliser " + obj + "?","Utiliser objet ?", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE, null, option, option[0]);
+        if (valeur != 0){
+            if (valeur == 1) {
                 this.invent.jeterObjet(obj);
             }
         }
