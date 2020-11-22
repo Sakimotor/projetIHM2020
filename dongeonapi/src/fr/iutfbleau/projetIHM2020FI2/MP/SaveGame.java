@@ -44,7 +44,8 @@ public class SaveGame {
             pst.executeQuery();
 
             pst =cnx.prepareStatement(
-				"SELECT * FROM Truc where IdGame=(?)");
+                "SELECT * FROM Truc where IdGame=(?)");
+            pst.setInt(1, id);
 
             if(testIfEmpty(id,pst)){
                 pst = cnx.prepareStatement(
@@ -71,7 +72,7 @@ public class SaveGame {
     {
         try{
             ResultSet rs = pst.executeQuery();
-            if(!rs.next()) return true;
+            if(!rs.isBeforeFirst()) return true;
             else return false;
         }catch(SQLException e)
         {
