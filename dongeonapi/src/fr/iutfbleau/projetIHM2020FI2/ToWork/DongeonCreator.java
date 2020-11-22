@@ -131,6 +131,42 @@ public class DongeonCreator {
         return this.j.getPiece();
     }
 
+    public Piece getPieceOfDungeon(int a)
+    {
+        switch (a)
+        {
+            case 0:
+                return this.p0;
+            case 1:
+                return this.p1;
+            case 2:
+                return this.p2;
+            case 3:
+                return this.p3;
+            case 4:
+                return this.p4;
+            case 5:
+                return this.p5;
+            case 6:
+                return this.p6;
+            case 7:
+                return this.p7;
+            case 8:
+                return this.p8;
+            case 9:
+                return this.p9;
+        }
+        return null;
+    }
+
+    public boolean isThisPiece(Piece p)
+    {
+        if(p == this.j.getPiece())
+        {
+            return true;
+        }else return false;
+    }
+
     /**
      * Méthode pour récupérer la fenêtre du jeu du main jusqu'à cette classe
      * 
