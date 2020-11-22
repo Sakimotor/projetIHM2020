@@ -38,7 +38,7 @@ public class ConnectionTest{
   			"jdbc:mariadb://dwarves.iut-fbleau.fr/costasan",
   			"costasan", "DJdcDS21");
 
-  			PreparedStatement pst =cnx.prepareStatement(
+  			PreparedStatement pst = cnx.prepareStatement(
 				"SELECT * FROM Truc where IdGame=(?)");
 
 			pst.setInt(1,1);
@@ -46,6 +46,11 @@ public class ConnectionTest{
 			{
 				System.out.println("empty");
 			}
+			pst = cnx.prepareStatement("INSERT INTO Truc(`IdGame`, `IdType`, `Description`) Values(?,?,?)");
+			pst.setInt(1,1);
+			pst.setInt(2,1);
+			pst.setString(3,"This is some form of alcohol");
+			pst.executeQuery();
         }
         catch(SQLException e)
         {
