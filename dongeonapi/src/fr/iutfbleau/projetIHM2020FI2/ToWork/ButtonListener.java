@@ -71,12 +71,11 @@ public class ButtonListener implements ActionListener {
 				fenetre.setVisible(true);
 				break;
 			case "Sauvegarder La Partie":
-				JOptionPane.showMessageDialog(this.dongeon.getFrame(), "Cette fonction n'a pas encore été developpée !",
-						"A faire", JOptionPane.ERROR_MESSAGE);
+				dialogsave(true);
 				break;
+
 			case "Charger La Partie":
-				JOptionPane.showMessageDialog(this.dongeon.getFrame(), "Cette fonction n'a pas encore été developpée !",
-						"A faire", JOptionPane.ERROR_MESSAGE);
+				dialogsave(false);
 				break;
 			case "Relâcher un objet":
 				String[] choix = { "Alcool", "Goodies", "Clé", "Eau" };
@@ -85,6 +84,41 @@ public class ButtonListener implements ActionListener {
 						choix[0]);
 				this.dongeon.jeter(reponse, null);
 		}
+	}
+
+	public void dialogsave(boolean s) {
+
+		JDialog saveFrame = new JDialog(this.dongeon.getFrame(), "Save/Load", Dialog.ModalityType.DOCUMENT_MODAL);
+		JLabel panelsave = new JLabel("Choisissez l'emplacement de sauvegarde");
+		panelsave.setHorizontalAlignment(JLabel.CENTER);
+		panelsave.setFont(new Font("Times New Roman", Font.PLAIN, 40));
+		if (!s) {
+			panelsave.setText("Choisissez l'emplacement de chargement");
+		}
+		saveFrame.add(panelsave, BorderLayout.NORTH);
+		JPanel slotspanel = new JPanel();
+		if (!s)slotspanel.setBackground(new Color(255, 81, 69));
+		else slotspanel.setBackground(new Color(86, 192, 245));
+		JLabel[] items = new JLabel[3];
+		GridLayout grid = new GridLayout(3, 1);
+		grid.setHgap(5);
+		grid.setVgap(2);
+		slotspanel.setLayout(grid);
+		for (int i = 0; i < items.length; i++) {
+			items[i] = new JLabel("Emplacement de sauvegarde n°" + i);
+			items[i].setName("Sauvegarde n°" + i);
+			items[i].setBorder(BorderFactory.createEtchedBorder());
+			items[i].setFont(new Font("Arial", Font.BOLD, 27));
+			items[i].setHorizontalAlignment(JLabel.CENTER);
+			slotspanel.add(items[i]);
+			items[i].addMouseListener(new SaveListener(s));
+		}
+		saveFrame.add(slotspanel, BorderLayout.CENTER);
+		saveFrame.setLocation(200, 300);
+		saveFrame.setSize(1000, 600);
+		saveFrame.setResizable(false);
+		saveFrame.setVisible(true);
+
 	}
 
 }
