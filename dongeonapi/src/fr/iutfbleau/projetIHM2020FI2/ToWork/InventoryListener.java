@@ -12,7 +12,6 @@ public class InventoryListener implements MouseListener {
         this.invent = inventory;
     }
 
-    
     /** 
      * Méthode qui exécute l'utilisation d'un objet demandé par le joueur
      * @param e
@@ -27,9 +26,6 @@ public class InventoryListener implements MouseListener {
        }
 
     }
-
-    
-
     
     /** 
      * @param e
@@ -40,8 +36,6 @@ public class InventoryListener implements MouseListener {
 
     }
 
-
-    
     /** 
      * @param e
      */
@@ -51,8 +45,6 @@ public class InventoryListener implements MouseListener {
 
     }
 
-
-    
     /** 
      * @param e
      */
@@ -62,9 +54,6 @@ public class InventoryListener implements MouseListener {
 
     }
 
-    
-
-    
     /** 
      * @param e
      */
@@ -73,5 +62,4 @@ public class InventoryListener implements MouseListener {
         // TODO Auto-generated method stub
 
     }
-
 }

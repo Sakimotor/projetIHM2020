@@ -25,6 +25,8 @@ API = src/fr/iutfbleau/projetIHM2020FI2/API/
 
 PROJECT = src/fr/iutfbleau/projetIHM2020FI2/ToWork/
 
+MP = src/fr/iutfbleau/projetIHM2020FI2/MP/
+
 JFLAGS = -encoding UTF8 -d build -classpath "build.:build/mariadb-client.jar" -sourcepath "src"
 
 JFLAGS = -encoding UTF8 -d build -classpath "build.:build/mariadb-client.jar" -sourcepath "src"
@@ -43,8 +45,8 @@ ButtonListener.class :	$(PROJECT)ButtonListener.java
 Inventory.class :	$(PROJECT)Inventory.java
 	$(JAVAC) $(JFLAGS) $(PROJECT)Inventory.java
 
-ConnectionTest.class :	$(PROJECT)ConnectionTest.java
-	$(JAVAC) $(JFLAGS) $(PROJECT)ConnectionTest.java
+ConnectionTest.class :	$(MP)ConnectionTest.java
+	$(JAVAC) $(JFLAGS) $(MP)ConnectionTest.java
 
 MainFrame.class :	$(PROJECT)MainFrame.java
 	$(JAVAC) $(JFLAGS) $(PROJECT)MainFrame.java
@@ -60,12 +62,12 @@ MainAll : $(CLASSFILES);
 
 clean :
 	-rm -f $(BUILD)*.class
-
+	
 run:
 	java -classpath "build:build/mariadb-client.jar" fr.iutfbleau.projetIHM2020FI2.ToWork.MainAll
 
 run2:
-	java -classpath "build:build/mariadb-client.jar" fr.iutfbleau.projetIHM2020FI2.ToWork.ConnectionTest Italie
+	java -classpath "build:build/mariadb-client.jar" fr.iutfbleau.projetIHM2020FI2.MP.ConnectionTest
 
 #CHAPITRE 6 : BUTS FACTICES
 
