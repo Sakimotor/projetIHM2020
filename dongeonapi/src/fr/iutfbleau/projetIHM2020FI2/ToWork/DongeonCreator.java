@@ -3,7 +3,6 @@ package fr.iutfbleau.projetIHM2020FI2.ToWork;
 import fr.iutfbleau.projetIHM2020FI2.API.*;
 import fr.iutfbleau.projetIHM2020FI2.MNP.*;
 
-import java.lang.ProcessBuilder.Redirect.Type;
 import java.util.Iterator;
 
 import javax.swing.JOptionPane;
@@ -575,5 +574,4 @@ public class DongeonCreator {
         Iterator<Piece> listepieces = j.getVisited();
         this.map.updateMap(listepieces, p);
     }
-
 }

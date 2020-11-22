@@ -10,7 +10,7 @@ import java.util.*;
  * 
  * Cette classe n'offre pas de gestion persistante des objets.
  * 
- * Cette classe utilise de manière indépendante PieceNP et PassageNP.
+ * Cette classe utilise de manière indépendante PieceMP et PassageMP.
  * L'implémentation actuelle est en fait quasi-générique et pourrait employer n'importe quelle classe implémentant les interfaces Piece et Passage.
  */
 public class PassagePieceFactoryMP implements PassagePieceFactory{
@@ -36,7 +36,7 @@ public class PassagePieceFactoryMP implements PassagePieceFactory{
 	 */
 	@Override
 	public Piece newPiece(){
-		Piece p = new PieceNP();
+		Piece p = new PieceMP();
 		this.vertices.add(p);
 		return p;
 	}
@@ -104,7 +104,7 @@ public class PassagePieceFactoryMP implements PassagePieceFactory{
 			throw new IllegalArgumentException("La direction d1 n'est pas libre dans la pièce p1");
 		if (p2.getPassage(d2) != null)
 			throw new IllegalArgumentException("La direction d2 n'est pas libre dans la pièce p2");
-		Passage p = new PassageNP(p1,p2);//throws IllegalArgumentException si pièces identiques
+		Passage p = new PassageMP(p1,p2);//throws IllegalArgumentException si pièces identiques
 		p1.setPassage(d1,p);
 		p2.setPassage(d2,p);
 		this.edges.add(p);

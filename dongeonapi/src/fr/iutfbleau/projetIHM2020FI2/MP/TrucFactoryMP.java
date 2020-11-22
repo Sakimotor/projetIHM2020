@@ -10,7 +10,7 @@ import java.util.*;
  */
 public class TrucFactoryMP implements TrucFactory {
     // univers de tous les trucs
-    private ContientTrucMP univers = new ContientTrucMP();
+    private ContientTrucsMP univers = new ContientTrucsMP();
 
      /**
      * permet d'accéder aux trucs.
