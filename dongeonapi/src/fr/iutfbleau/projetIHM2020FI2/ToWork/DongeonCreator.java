@@ -1,7 +1,7 @@
 package fr.iutfbleau.projetIHM2020FI2.ToWork;
 
 import fr.iutfbleau.projetIHM2020FI2.API.*;
-import fr.iutfbleau.projetIHM2020FI2.MNP.*;
+import fr.iutfbleau.projetIHM2020FI2.MP.*;
 
 import java.util.Iterator;
 
@@ -33,7 +33,7 @@ public class DongeonCreator {
     private int sorties;
 
     public DongeonCreator() {
-        PassagePieceFactory usinePassagePiece = new PassagePieceFactoryNP();
+        PassagePieceFactory usinePassagePiece = new PassagePieceFactoryMP();
         this.sorties = 0;
         this.direcRotation = 0;
 
@@ -95,12 +95,12 @@ public class DongeonCreator {
         System.out.print("Création du dongeon.\n");
 
         // Creation de jouer:
-        this.j = new JoueurNP();
+        this.j = new JoueurMP();
         this.j.setPiece(p0); // on met le jouer en piece p0
         System.out.print("Création du joueur.\n");
 
         // Une usinePassagePiece pour produire des trucs.
-        usineTruc = new TrucFactoryNP();
+        usineTruc = new TrucFactoryMP();
         Truc t0 = usineTruc.newTruc(TypeTruc.ALCOOL, "une bouteille de rhum hors d'âge");
         Truc t1 = usineTruc.newTruc(TypeTruc.CLE, "une clé en bronze");
         Truc t2 = usineTruc.newTruc(TypeTruc.EAU, "une cruche d'eau");
