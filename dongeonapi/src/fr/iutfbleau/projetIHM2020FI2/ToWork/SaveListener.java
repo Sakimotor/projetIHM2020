@@ -27,17 +27,14 @@ public class SaveListener implements MouseInputListener {
         String nom = ((JLabel) e.getSource()).getName();
         switch (nom) {
             case "Sauvegarde n°1":
-            System.out.println("1");
             this.save = new SaveGame(dongeon, 1);
             this.frame.dispose();
             break;
             case "Sauvegarde n°2":
-            System.out.println("1");
             this.save = new SaveGame(dongeon, 2);
             this.frame.dispose();
             break;
             case "Sauvegarde n°3":
-            System.out.println("1");
             this.save = new SaveGame(dongeon, 3);
             this.frame.dispose();
             break;

@@ -93,19 +93,19 @@ public class ButtonListener implements ActionListener {
 		JPanel slotspanel = new JPanel();
 		if (!s)slotspanel.setBackground(new Color(255, 81, 69));
 		else slotspanel.setBackground(new Color(86, 192, 245));
-		JLabel[] items = new JLabel[3];
+		JLabel[] items = new JLabel[4];
 		GridLayout grid = new GridLayout(3, 1);
 		grid.setHgap(5);
 		grid.setVgap(2);
 		slotspanel.setLayout(grid);
-		for (int i = 0; i < items.length; i++) {
-			items[i] = new JLabel("Emplacement de sauvegarde n°" + i);
-			items[i].setName("Sauvegarde n°" + i);
-			items[i].setBorder(BorderFactory.createEtchedBorder());
-			items[i].setFont(new Font("Arial", Font.BOLD, 27));
-			items[i].setHorizontalAlignment(JLabel.CENTER);
-			slotspanel.add(items[i]);
-			items[i].addMouseListener(new SaveListener(dongeon,saveFrame));
+		for (int i = 1; i < items.length; i++) {
+			items[i-1] = new JLabel("Emplacement de sauvegarde n°" + i);
+			items[i-1].setName("Sauvegarde n°" + i);
+			items[i-1].setBorder(BorderFactory.createEtchedBorder());
+			items[i-1].setFont(new Font("Arial", Font.BOLD, 27));
+			items[i-1].setHorizontalAlignment(JLabel.CENTER);
+			slotspanel.add(items[i-1]);
+			items[i-1].addMouseListener(new SaveListener(dongeon,saveFrame));
 		}
 		saveFrame.add(slotspanel, BorderLayout.CENTER);
 		saveFrame.setLocation(200, 300);
