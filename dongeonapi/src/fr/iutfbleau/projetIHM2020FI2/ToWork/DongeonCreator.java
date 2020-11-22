@@ -300,7 +300,7 @@ public class DongeonCreator {
                             if (trouvesud != null) {
                                 this.frame.setCartes(10);
                             } else {
-                                this.frame.setCartes(8);
+                                this.frame.setCartes(9);
                             }
                         } else {
                             if (trouvesud != null)
