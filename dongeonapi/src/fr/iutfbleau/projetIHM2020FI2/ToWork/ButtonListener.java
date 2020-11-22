@@ -6,6 +6,7 @@ import java.awt.*;
 import javax.swing.*;
 
 import fr.iutfbleau.projetIHM2020FI2.API.*;
+import fr.iutfbleau.projetIHM2020FI2.MP.*;
 
 /*
 * Classe qui gère l'interaction du joueur avec les boutons d'action
