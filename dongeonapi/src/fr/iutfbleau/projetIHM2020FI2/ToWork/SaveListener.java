@@ -2,7 +2,6 @@ package fr.iutfbleau.projetIHM2020FI2.ToWork;
 
 import java.awt.event.*;
 import javax.swing.*;
-import fr.iutfbleau.projetIHM2020FI2.API.*;
 import fr.iutfbleau.projetIHM2020FI2.MP.*;
 
 /*
@@ -10,7 +9,6 @@ import fr.iutfbleau.projetIHM2020FI2.MP.*;
 */
 public class SaveListener implements MouseListener {
     private DongeonCreator dongeon;
-    private SaveGame save;
 	public SaveListener(DongeonCreator d) {
         this.dongeon = d;
     }
@@ -18,19 +16,19 @@ public class SaveListener implements MouseListener {
 	/**
 	 * @param e
 	 */
-	public void mouseClicked(MouseEvent e) {
+    public void mouseClicked(MouseEvent e) {
+        SaveGame save;
         String nom = ((JLabel) e.getSource()).getName();
         switch (nom) {
             case "Sauvegarde n°1":
-            this.save = new SaveGame(dongeon, 1);
+            save = new SaveGame(dongeon, 1);
             break;
             case "Sauvegarde n°2":
-            this.save = new SaveGame(dongeon, 2);
+            save = new SaveGame(dongeon, 2);
             break;
             case "Sauvegarde n°3":
-            this.save = new SaveGame(dongeon, 3);
+            save = new SaveGame(dongeon, 3);
             break;
-
         }   
     }
 

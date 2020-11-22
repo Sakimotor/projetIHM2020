@@ -8,10 +8,20 @@ import java.sql.*;
 public class SaveGame {
     public SaveGame(DongeonCreator d,int id)
     {
+
 		/* Creation de connection ansi que verification si on réussi a se connecter a la base de données.
 		*
 		*
         **/
+        int pieceOfJoueur = 0;
+        for(int i = 0; i < 10 ; i++)
+        {
+            if(d.getJoueur().getPiece() == d.getPieceOfDungeon(i))
+            {
+                pieceOfJoueur = i;
+            }
+        }
+        
 		try
 		{
 			Class.forName("org.mariadb.jdbc.Driver");
@@ -25,13 +35,29 @@ public class SaveGame {
   			"jdbc:mariadb://dwarves.iut-fbleau.fr/costasan",
   			"costasan", "DJdcDS21");
 
-  			PreparedStatement pst =cnx.prepareStatement(
+  			PreparedStatement pst = cnx.prepareStatement(
+                "UPDATE `Joueur` SET `WhereAmI` = ? WHERE `Joueur`.`IdGame` = ?"
+            );
+            pst.setInt(2,id);
+            pst.setInt(1,pieceOfJoueur);
+            pst.executeQuery();
+
+            pst =cnx.prepareStatement(
 				"SELECT * FROM Truc where IdGame=(?)");
 
             if(testIfEmpty(id,pst)){
-                
+                pst = cnx.prepareStatement(
+                    "INSERT INTO `Truc`(`IdGame`, `IdType`, `Description`, `FromWhere`) VALUES (?,?,?,)"
+                );
+            }else{
+                pst = cnx.prepareStatement(
+                    "DELETE FROM `Truc` WHERE IdGame = ?"
+                );
+                pst.setInt(1,id);
+                pst = cnx.prepareStatement(
+                    ""
+                );
             }
-			
         }
         catch(SQLException e)
         {
