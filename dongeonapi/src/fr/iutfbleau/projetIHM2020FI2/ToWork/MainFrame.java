@@ -7,7 +7,7 @@ import javax.imageio.*;
 import java.awt.image.*;
 import java.util.Arrays; 
 
-
+import fr.iutfbleau.projetIHM2020FI2.API.*;
 import java.util.regex.*;
 
 /*
@@ -24,7 +24,6 @@ public class MainFrame extends JFrame{
 	JPanel panel2 = new JPanel(new GridLayout(10,1));
 	JPanel panel3 = new JPanel(new BorderLayout());
     JPanel panel4 = new JPanel(new GridLayout(3,3));
-
 
     public MainFrame(DongeonCreator dongeon)
     {
@@ -54,7 +53,6 @@ public class MainFrame extends JFrame{
                 images[k] = img[l];
                 k = k + 1;
             }  
-
         }
         Arrays.sort(images);
         for (int i = 0; i < images.length; i++) {
@@ -69,11 +67,9 @@ public class MainFrame extends JFrame{
                 } catch (IOException e) {
                     e.printStackTrace();
                 }
-                
- 
-        this.panel1.setBackground(Color.red);
-    }
-    }
+            this.panel1.setBackground(Color.red);
+            }
+        }
         cartes.show(this.panel1, Integer.toString(0));
 
         this.panel2.setBorder(BorderFactory.createEtchedBorder());

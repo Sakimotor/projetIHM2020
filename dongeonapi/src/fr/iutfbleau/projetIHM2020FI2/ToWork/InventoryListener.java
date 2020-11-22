@@ -146,5 +146,4 @@ public class InventoryListener implements MouseListener {
         // TODO Auto-generated method stub
 
     }
-
 }
