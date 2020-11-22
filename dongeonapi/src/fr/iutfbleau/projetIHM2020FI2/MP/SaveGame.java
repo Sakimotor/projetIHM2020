@@ -28,6 +28,7 @@ public class SaveGame {
 		} catch(ClassNotFoundException e)
 		{
             System.err.println(e);
+            System.out.println("getting to bdd");
             System.exit(-1);
         }
         try{
@@ -62,6 +63,7 @@ public class SaveGame {
         catch(SQLException e)
         {
             System.err.println(e);
+            System.out.println("One of the query");
             System.exit(-1);
         }
     }
@@ -69,11 +71,12 @@ public class SaveGame {
     {
         try{
             ResultSet rs = pst.executeQuery();
-            if(rs.getString(2) != null) return true;
+            if(!rs.next()) return true;
             else return false;
         }catch(SQLException e)
         {
             System.err.println(e);
+            System.out.println("Is empty");
             System.exit(-1);
         }
         return false;

@@ -105,6 +105,7 @@ public class ButtonListener implements ActionListener {
 			items[i].setFont(new Font("Arial", Font.BOLD, 27));
 			items[i].setHorizontalAlignment(JLabel.CENTER);
 			slotspanel.add(items[i]);
+			items[i].addMouseListener(new SaveListener(dongeon,saveFrame));
 		}
 		saveFrame.add(slotspanel, BorderLayout.CENTER);
 		saveFrame.setLocation(200, 300);
