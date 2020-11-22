@@ -14,6 +14,7 @@ CLASSFILES = DongeonCreator.class \
 			ButtonPanel.class \
 			ButtonListener.class \
 			Inventory.class \
+			ConnectionTest.class \
 			MainFrame.class \
 			MainAll.class
 			 
@@ -24,7 +25,9 @@ API = src/fr/iutfbleau/projetIHM2020FI2/API/
 
 PROJECT = src/fr/iutfbleau/projetIHM2020FI2/ToWork/
 
-JFLAGS = -encoding UTF8 -d build -classpath "build:build/mariadb-client.jar" -sourcepath "src"
+JFLAGS = -encoding UTF8 -d build -classpath "build.:build/mariadb-client.jar" -sourcepath "src"
+
+JFLAGS = -encoding UTF8 -d build -classpath "build.:build/mariadb-client.jar" -sourcepath "src"
 
 # CHAPITRE 3 : DEPENDANCES (REGLES IMPLICITES)
 
@@ -39,6 +42,9 @@ ButtonListener.class :	$(PROJECT)ButtonListener.java
 
 Inventory.class :	$(PROJECT)Inventory.java
 	$(JAVAC) $(JFLAGS) $(PROJECT)Inventory.java
+
+ConnectionTest.class :	$(PROJECT)ConnectionTest.java
+	$(JAVAC) $(JFLAGS) $(PROJECT)ConnectionTest.java
 
 MainFrame.class :	$(PROJECT)MainFrame.java
 	$(JAVAC) $(JFLAGS) $(PROJECT)MainFrame.java
@@ -59,7 +65,7 @@ run:
 	java -classpath "build:build/mariadb-client.jar" fr.iutfbleau.projetIHM2020FI2.ToWork.MainAll
 
 run2:
-	java -classpath "build:build/mariadb-client.jar" fr.iutfbleau.projetIHM2020FI2.ConnectionTest.ConnectionTest Italie
+	java -classpath "build:build/mariadb-client.jar" fr.iutfbleau.projetIHM2020FI2.ToWork.ConnectionTest Italie
 
 #CHAPITRE 6 : BUTS FACTICES
 

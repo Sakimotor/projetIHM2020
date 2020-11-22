@@ -1,3 +1,5 @@
+package fr.iutfbleau.projetIHM2020FI2.MP;
+
 import org.mariadb.jdbc.*;
 import java.sql.*;
 import java.lang.Integer;
