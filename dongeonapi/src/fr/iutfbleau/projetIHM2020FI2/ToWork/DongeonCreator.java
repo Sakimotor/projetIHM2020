@@ -476,34 +476,24 @@ public class DongeonCreator {
      * 
      * @param i
      */
-    public void jeter(int i, Passage p) {
+    public void useclef(Passage p) {
         Iterator<Truc> objets = this.j.getTrucs();
-        if (i > -1) {
-            boolean tej = false;
-            while (objets.hasNext() && !tej) {
-                Truc t = objets.next();
-                if ((i == 0 && t.getTypeTruc() == TypeTruc.ALCOOL) || (i == 1 && t.getTypeTruc() == TypeTruc.GOODIES)
-                        || (i == 3 && t.getTypeTruc() == TypeTruc.EAU)) {
-                    tej = true;
-                    this.j.removeTruc(t);
-                    this.j.getPiece().addTruc(t);
-                    updateView();
-                    this.inv.setup();
-
-                } else if (i == 2 && t.getTypeTruc() == TypeTruc.CLE) {
-                    tej = true;
-                    this.getFrame().logJeu("Le joueur ouvre le passage.");
-                    p.setEtatPassage(EtatPassage.OPEN);
-                    this.j.removeTruc(t);
-                    updateView();
-                    this.inv.setup();
-                }
+        boolean tej = false;
+        while (objets.hasNext() && !tej) {
+            Truc t = objets.next();
+            if (t.getTypeTruc() == TypeTruc.CLE) {
+                tej = true;
+                this.getFrame().logJeu("Le joueur ouvre le passage.");
+                p.setEtatPassage(EtatPassage.OPEN);
+                this.j.removeTruc(t);
+                updateView();
+                this.inv.setup();
             }
-            if (!tej)
-                JOptionPane.showMessageDialog(this.getFrame(), "Vous ne possédez pas d'objet de ce type !", "Erreur",
-                        JOptionPane.ERROR_MESSAGE);
-
         }
+        if (!tej)
+            JOptionPane.showMessageDialog(this.getFrame(), "Vous ne possédez pas d'objet de ce type !", "Erreur",
+                    JOptionPane.ERROR_MESSAGE);
+
     }
 
     /**
@@ -548,7 +538,7 @@ public class DongeonCreator {
 
     public void retourner() {
         this.direcRotation = this.direcRotation + 2;
-        this.direcRotation = this.direcRotation%4;
+        this.direcRotation = this.direcRotation % 4;
         updateView();
         this.inv.changerDirection();
     }

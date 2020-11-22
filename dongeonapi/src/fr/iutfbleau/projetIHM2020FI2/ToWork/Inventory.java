@@ -11,7 +11,7 @@ import fr.iutfbleau.projetIHM2020FI2.API.*;
 /*
 * Classe qui gère l'inventaire du joueur
 */
-public class Inventory{
+public class Inventory {
     private MainFrame frame;
     private JLabel[] items;
     private JPanel panel;
@@ -23,16 +23,16 @@ public class Inventory{
     private Iterator<Truc> listetrucs;
     private DongeonCreator donjon;
     private Joueur jouj;
-	public Inventory(MainFrame f, DongeonCreator d)
-	{
-		this.frame = f;
+
+    public Inventory(MainFrame f, DongeonCreator d) {
+        this.frame = f;
         this.panel = frame.getPanelTopRight();
         this.items = new JLabel[4];
         this.donjon = d;
         this.jouj = donjon.getJoueur();
-        for (int i=0;i<4 ;i++ ) {
+        for (int i = 0; i < 4; i++) {
             this.items[i] = new JLabel();
-            this.items[i].setName("obj"+i);
+            this.items[i].setName("obj" + i);
             this.items[i].setBorder(BorderFactory.createEtchedBorder());
             this.items[i].setFont(new Font("Arial", Font.BOLD, 27));
             this.items[i].setHorizontalAlignment(JLabel.CENTER);
@@ -43,41 +43,34 @@ public class Inventory{
         this.save = new JButton("Sauvegarder La Partie");
         this.save.setFocusPainted(false);
         this.save.setBackground(new Color(230, 227, 255));
-		this.save.setForeground(Color.BLACK);
+        this.save.setForeground(Color.BLACK);
         this.panel.add(this.save);
         this.load = new JButton("Charger La Partie");
         this.load.setFocusPainted(false);
         this.load.setBackground(new Color(230, 227, 255));
-		this.load.setForeground(Color.BLACK);
+        this.load.setForeground(Color.BLACK);
         this.panel.add(this.load);
         this.map = new JButton("Afficher la Carte");
         this.map.setFocusPainted(false);
         this.map.setBackground(new Color(230, 227, 255));
-		this.map.setForeground(Color.BLACK);
+        this.map.setForeground(Color.BLACK);
         this.panel.add(this.map);
-        this.drop = new JButton("Relâcher un objet");
-        this.drop.setFocusPainted(false);
-        this.drop.setBackground(new Color(230, 227, 255));
-		this.drop.setForeground(Color.BLACK);
-        this.panel.add(this.drop);
+
 
         this.save.addActionListener(new ButtonListener(this.donjon));
         this.load.addActionListener(new ButtonListener(this.donjon));
         this.map.addActionListener(new ButtonListener(this.donjon));
-        this.drop.addActionListener(new ButtonListener(this.donjon));
-
 
         this.cardinal = new JLabel("Direction : NORD");
         this.cardinal.setFont(new Font("Arial", Font.BOLD, 35));
         this.cardinal.setHorizontalAlignment(JLabel.CENTER);
         this.panel.add(this.cardinal);
 
-
     }
 
     /*
-    * Méthode qui met à jour la liste d'objets de l'inventaire
-    */
+     * Méthode qui met à jour la liste d'objets de l'inventaire
+     */
     public void setup() {
         this.jouj = donjon.getJoueur();
         this.listetrucs = this.jouj.getTrucs();
@@ -88,20 +81,17 @@ public class Inventory{
         int compteureau = 0;
         while (this.listetrucs.hasNext()) {
             Truc t = this.listetrucs.next();
-            if (t.getTypeTruc() == TypeTruc.ALCOOL) { 
+            if (t.getTypeTruc() == TypeTruc.ALCOOL) {
                 compteuralcool = compteuralcool + 1;
-            }
-            else if (t.getTypeTruc() == TypeTruc.GOODIES) { 
+            } else if (t.getTypeTruc() == TypeTruc.GOODIES) {
                 compteurgoodies = compteurgoodies + 1;
-            }
-            else if (t.getTypeTruc() == TypeTruc.CLE) { 
+            } else if (t.getTypeTruc() == TypeTruc.CLE) {
                 compteurcle = compteurcle + 1;
-            }
-            else if (t.getTypeTruc() == TypeTruc.EAU) {
+            } else if (t.getTypeTruc() == TypeTruc.EAU) {
                 compteureau = compteureau + 1;
             }
-            
-            i = i + 1 ;
+
+            i = i + 1;
         }
         this.items[0].setForeground(Color.red);
         this.items[0].setText("Alcool: " + compteuralcool);
@@ -113,46 +103,62 @@ public class Inventory{
         this.items[3].setText("Eau: " + compteureau);
 
     }
-    
 
     public void changerDirection() {
-        if (this.donjon.getDirection() == Direction.NORD) this.cardinal.setText("Direction : NORD");
-        else if (this.donjon.getDirection() == Direction.EST) this.cardinal.setText("Direction : EST");
-        else if (this.donjon.getDirection() == Direction.SUD) this.cardinal.setText("Direction : SUD");
-       else this.cardinal.setText("Direction : OUEST");
+        if (this.donjon.getDirection() == Direction.NORD)
+            this.cardinal.setText("Direction : NORD");
+        else if (this.donjon.getDirection() == Direction.EST)
+            this.cardinal.setText("Direction : EST");
+        else if (this.donjon.getDirection() == Direction.SUD)
+            this.cardinal.setText("Direction : SUD");
+        else
+            this.cardinal.setText("Direction : OUEST");
     }
 
-    
+    public Joueur getJoueur() {
+        return this.jouj;
+    }
+
+    public MainFrame getFrame() {
+        return this.donjon.getFrame();
+    }
+
     /**
-     * Méthode utilisée lorsqu'un joueur veut agir avec un objet de son inventaire 
+     * Méthode utilisée lorsqu'un joueur veut agir avec un objet de son inventaire
+     * 
      * @param j
      */
-    public void utiliserObjet(int j){
+    public void utiliserObjet(String obj) {
         this.jouj = donjon.getJoueur();
         this.listetrucs = this.jouj.getTrucs();
         boolean used = false;
         while (this.listetrucs.hasNext() && !used) {
-        Truc t = this.listetrucs.next();
-        if (j == 0 && t.getTypeTruc() == TypeTruc.ALCOOL) { this.jouj.agir(t);
-        used = true; 
-        }
-        else if (j == 1 && t.getTypeTruc() == TypeTruc.GOODIES) { 
-            JOptionPane.showMessageDialog( this.frame, 
-        "Les goodies sont inutilisables et ne servent qu'à\nla collection !","Erreur utilisation de goodie", JOptionPane.ERROR_MESSAGE); 
-            used = true; 
-            }
-        else if (j == 2 && t.getTypeTruc() == TypeTruc.CLE) {
-            JOptionPane.showMessageDialog( this.frame, 
-        "Les clés sont utilisées automatiquement pour ouvrir\nun passage verrouillé !","Erreur utilisation de clé", JOptionPane.ERROR_MESSAGE); 
-            used = true; 
-            }
-        else if (j == 3 && t.getTypeTruc() == TypeTruc.EAU) { this.jouj.agir(t);
-            used = true; 
+            Truc t = this.listetrucs.next();
+            String desc = t.getDescription();
+            System.out.println(desc);
+            if (desc != null && desc.equals(obj)) {
+                System.out.println(desc + "success");
+                this.jouj.agir(t);
+                used = true;
             }
         }
         setup();
     }
 
+    public void jeterObjet(String obj) {
+        boolean tej = false;
+        while (this.listetrucs.hasNext() && !tej) {
+            Truc t = this.listetrucs.next();
+            String desc = t.getDescription();
+            if (desc != null && desc.equals(obj)) {
+                this.jouj.removeTruc(t);
+                this.jouj.getPiece().addTruc(t);
+                tej = true;
+            }
 
+        }
+        setup();
+
+    }
 
 }

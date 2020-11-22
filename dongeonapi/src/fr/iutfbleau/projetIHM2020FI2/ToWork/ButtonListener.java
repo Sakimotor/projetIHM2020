@@ -34,7 +34,7 @@ public class ButtonListener implements ActionListener {
 						int reponse = JOptionPane.showConfirmDialog(this.dongeon.getFrame(),
 								"Passage verrouillé. Utiliser une clé?", "Ouvrir passage", JOptionPane.YES_NO_OPTION);
 						if (reponse == 0) {
-							this.dongeon.jeter(2, p);
+							this.dongeon.useclef(p);
 						}
 
 					}
@@ -77,12 +77,6 @@ public class ButtonListener implements ActionListener {
 			case "Charger La Partie":
 				dialogsave(false);
 				break;
-			case "Relâcher un objet":
-				String[] choix = { "Alcool", "Goodies", "Clé", "Eau" };
-				int reponse = JOptionPane.showOptionDialog(this.dongeon.getFrame(), "Quel objet voulez-vous jeter ?",
-						"Déposer objet", JOptionPane.CLOSED_OPTION, JOptionPane.QUESTION_MESSAGE, null, choix,
-						choix[0]);
-				this.dongeon.jeter(reponse, null);
 		}
 	}
 
